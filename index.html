@@ -1,0 +1,3894 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JOKKA-SETDA | Setda Kabupaten Soppeng</title>
+  <meta name="theme-color" content="#635BFF">
+  <meta name="description" content="Sistem Informasi Peminjaman Mobil Dinas Sekretariat Daerah Kabupaten Soppeng">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="JOKKA-SETDA">
+
+  <!-- PWA Manifest & SVG Icon via data: URLs (No blob: URLs) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23635BFF'/%3E%3Cpath d='M14 39L20 25C21 22 24 20 28 20H36C40 20 43 22 44 25L50 39C52 40 53 42 53 45V49C53 50.6 51.6 52 50 52H47C47 48.7 44.3 46 41 46C37.7 46 35 48.7 35 52H29C29 48.7 26.3 46 23 46C19.7 46 17 48.7 17 52H14C12.4 52 11 50.6 11 49V45C11 42 12 40 14 39Z' fill='%23FFFFFF'/%3E%3Ccircle cx='23' cy='51' r='4' fill='%23F6C85F'/%3E%3Ccircle cx='41' cy='51' r='4' fill='%23F6C85F'/%3E%3C/svg%3E">
+  <link id="pwa-manifest-link" rel="manifest" href="data:application/json,%7B%22name%22%3A%22JOKKA-SETDA%20Kabupaten%20Soppeng%22%2C%22short_name%22%3A%22JOKKA-SETDA%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F8F7FC%22%2C%22theme_color%22%3A%22%23635BFF%22%7D">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+              display: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+            },
+            colors: {
+              bentoCanvas: '#F8F7FC',
+              bentoCard: '#FFFFFF',
+              bentoBorder: '#ECE9F6',
+              bentoPrimary: '#635BFF',
+              bentoInk: '#1E1B3A',
+              bentoBody: '#5D5975',
+              bentoMuted: '#8E8AA6',
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- html2pdf.js untuk Ekspor PDF Laporan & e-BAST -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <style>
+    /* =====================================================================
+       SOFT PASTEL BENTO GRID & 3D CLAYMORPHISM DESIGN SYSTEM
+       ===================================================================== */
+    :root {
+      --bg-canvas: #F8F7FC;
+      --bg-card: #FFFFFF;
+      --border-soft: #ECE9F6;
+      --brand-primary: #635BFF;
+      --text-ink: #1E1B3A;
+      --text-body: #5D5975;
+      --text-muted: #8E8AA6;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(at 0% 0%, rgba(227, 221, 255, 0.35) 0px, transparent 45%),
+        radial-gradient(at 100% 15%, rgba(223, 241, 255, 0.35) 0px, transparent 42%),
+        radial-gradient(at 95% 95%, rgba(255, 228, 220, 0.30) 0px, transparent 45%);
+      color: var(--text-body);
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      color: var(--text-ink);
+    }
+
+    .bento-card {
+      background-color: #FFFFFF;
+      border-radius: 22px;
+      border: 1px solid #ECE9F6;
+      box-shadow: 0 8px 24px rgba(99, 91, 255, 0.055);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+
+    .bento-card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(99, 91, 255, 0.10);
+    }
+
+    .bento-sidebar {
+      background: linear-gradient(180deg, #BDB4FE 0%, #D4CDFF 38%, #E6E1FF 78%, #EFEBFF 100%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 12px 32px rgba(99, 91, 255, 0.12);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bento-hero {
+      background: linear-gradient(135deg, #EAE5FF 0%, #DDD5FF 55%, #D3C9FF 100%);
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 28px rgba(99, 91, 255, 0.09);
+    }
+
+    .kpi-lavender {
+      background: linear-gradient(145deg, #F3F0FF 0%, #E7E1FF 100%);
+      border: 1px solid #E2DBFF;
+      box-shadow: 0 8px 22px rgba(99, 91, 255, 0.06);
+    }
+
+    .kpi-amber {
+      background: linear-gradient(145deg, #FFF8E6 0%, #FFF1CA 100%);
+      border: 1px solid #FDE7AA;
+      box-shadow: 0 8px 22px rgba(229, 154, 28, 0.07);
+    }
+
+    .kpi-sky {
+      background: linear-gradient(145deg, #EDF7FF 0%, #DCF0FF 100%);
+      border: 1px solid #CBE7FF;
+      box-shadow: 0 8px 22px rgba(43, 138, 226, 0.07);
+    }
+
+    .kpi-peach {
+      background: linear-gradient(145deg, #FFF0EC 0%, #FFE2DA 100%);
+      border: 1px solid #FFD3C7;
+      box-shadow: 0 8px 22px rgba(224, 109, 83, 0.07);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #6E66FF 0%, #5B52F5 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 6px 16px rgba(99, 91, 255, 0.28);
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1.5px);
+      box-shadow: 0 10px 22px rgba(99, 91, 255, 0.36);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .btn-soft {
+      background: #FFFFFF;
+      color: #1E1B3A;
+      border: 1px solid #E6E2F5;
+      box-shadow: 0 3px 10px rgba(30, 27, 58, 0.04);
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+
+    .btn-soft:hover {
+      transform: translateY(-1px);
+      background-color: #FCFBFF;
+      border-color: #D2CAFA;
+      box-shadow: 0 6px 14px rgba(99, 91, 255, 0.09);
+    }
+
+    /* Login Screen Pastel Claymorphism Styles */
+    .login-backdrop {
+      background: linear-gradient(125deg, #EDE8FC 0%, #F5F2FD 34%, #FAF7F5 68%, #FDEEE4 100%);
+    }
+
+    .login-clay-card {
+      background-color: #FFFFFF;
+      border-radius: 32px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 20px 46px rgba(101, 86, 232, 0.08),
+        0 6px 18px rgba(30, 27, 58, 0.04);
+    }
+
+    .login-icon-squircle {
+      background: linear-gradient(155deg, #ECE7FF 0%, #D9CFFB 100%);
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(109, 93, 246, 0.14),
+        0 10px 22px rgba(109, 93, 246, 0.14);
+    }
+
+    .login-input {
+      background-color: #FFFFFF;
+      color: #161426;
+      border-radius: 16px;
+      border: 1.5px solid #EDE9F5;
+      box-shadow: 0 2px 8px rgba(30, 27, 58, 0.025);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .login-input:focus {
+      outline: none;
+      border-color: #7C6DF7;
+      box-shadow: 0 0 0 4px rgba(124, 109, 247, 0.13);
+    }
+
+    .login-btn-primary {
+      background: linear-gradient(180deg, #7B6CF6 0%, #6556E8 100%);
+      color: #FFFFFF;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 10px 24px rgba(101, 86, 232, 0.30);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+      cursor: pointer;
+    }
+
+    .login-btn-primary:hover:not(:disabled) {
+      transform: translateY(-1.5px);
+      box-shadow: 0 14px 28px rgba(101, 86, 232, 0.36);
+    }
+
+    .login-btn-primary:disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+
+    .login-btn-install {
+      background-color: #FFFFFF;
+      color: #6556E8;
+      border-radius: 16px;
+      border: 1px solid #ECE8F6;
+      box-shadow: 0 4px 14px rgba(30, 27, 58, 0.035);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      cursor: pointer;
+    }
+
+    .login-btn-install:hover {
+      transform: translateY(-1px);
+      border-color: #D7CFFC;
+      box-shadow: 0 8px 18px rgba(101, 86, 232, 0.08);
+    }
+
+    .bento-input {
+      background-color: #FFFFFF;
+      color: #1E1B3A;
+      border: 1px solid #E4E0F3;
+      box-shadow: 0 2px 6px rgba(30, 27, 58, 0.025);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .bento-input:focus {
+      outline: none;
+      border-color: #635BFF;
+      box-shadow: 0 0 0 3.5px rgba(99, 91, 255, 0.14);
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-bento {
+      animation: fadeSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes spinOnce {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .spin-once {
+      animation: spinOnce 0.65s ease-in-out;
+    }
+
+    #print-stage {
+      display: none;
+    }
+
+    @media print {
+      @page { margin: 12mm; }
+      html, body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      body > *:not(#print-stage) { display: none !important; }
+      #print-stage {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      #print-stage * {
+        visibility: visible !important;
+        color: #000000 !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-[#F8F7FC] text-[#5D5975] antialiased selection:bg-[#635BFF] selection:text-white">
+
+  <!-- PRINT STAGE -->
+  <div id="print-stage" aria-hidden="true"></div>
+
+  <!-- TOAST / MESSAGE BOX -->
+  <div id="toast-container" class="fixed bottom-24 lg:bottom-6 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2.5 pointer-events-none no-print"></div>
+
+  <!-- ===================================================================== -->
+  <!-- LOGIN VIEW (#login-screen)                                            -->
+  <!-- ===================================================================== -->
+  <section id="login-screen" class="login-backdrop min-h-screen flex items-center justify-center p-4 sm:p-6 relative overflow-hidden">
+    <div class="w-full max-w-[440px] login-clay-card px-6 py-8 sm:px-9 sm:py-9 relative z-10 animate-bento">
+      <div class="text-center mb-6">
+        <div class="login-icon-squircle w-20 h-20 mx-auto mb-5 flex items-center justify-center">
+          <svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M23 17.5C20.5 14 23.5 10.5 27.5 12.5C29.5 13.5 31 15 32 16.5C33 15 34.5 13.5 36.5 12.5C40.5 10.5 43.5 14 41 17.5L35 19.5H29L23 17.5Z" fill="#7C6DF7"/>
+            <circle cx="32" cy="18.2" r="2.6" fill="#6556E8"/>
+            <path d="M13.5 39.5L18.8 25.5C19.8 22.8 22.4 21 25.3 21H38.7C41.6 21 44.2 22.8 45.2 25.5L50.5 39.5C52.4 40.5 53.5 42.5 53.5 44.8V48.5C53.5 50 52.3 51.2 50.8 51.2H47.5C47.5 47.7 44.6 44.8 41 44.8C37.4 44.8 34.5 47.7 34.5 51.2H29.5C29.5 47.7 26.6 44.8 23 44.8C19.4 44.8 16.5 47.7 16.5 51.2H13.2C11.7 51.2 10.5 50 10.5 48.5V44.8C10.5 42.5 11.6 40.5 13.5 39.5Z" fill="#161426"/>
+            <path d="M21.5 36L24.8 26H39.2L42.5 36H21.5Z" fill="#FFFFFF"/>
+            <circle cx="23" cy="50.5" r="3.4" fill="#F6C85F"/>
+            <circle cx="41" cy="50.5" r="3.4" fill="#F6C85F"/>
+          </svg>
+        </div>
+
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#E8E3FF] text-[#6D5DF6] text-[11px] font-extrabold uppercase tracking-wider mb-3">
+          <i data-lucide="landmark" class="w-3.5 h-3.5"></i>
+          <span>SETDA KABUPATEN SOPPENG</span>
+        </div>
+
+        <h1 class="font-display text-[32px] sm:text-[36px] font-extrabold tracking-tight text-[#161426] leading-tight">
+          JOKKA-SETDA
+        </h1>
+        <p class="text-[13.5px] sm:text-[14px] font-medium text-[#5B5772] mt-2 leading-relaxed max-w-[330px] mx-auto">
+          Sistem Informasi Peminjaman Mobil Dinas Sekretariat Daerah Kabupaten Soppeng
+        </p>
+      </div>
+
+      <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+        <div>
+          <label for="login-username" class="block text-[13px] font-bold text-[#1E1B3A] mb-1.5">Username</label>
+          <div class="relative">
+            <i data-lucide="user-check" class="w-4 h-4 text-[#8E8AA6] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input type="text" id="login-username" required autocomplete="username" placeholder="Masukkan username (admin / kabag)"
+              class="login-input w-full pl-11 pr-4 py-3.5 text-[13.5px] font-medium placeholder:text-[#9893B0]">
+          </div>
+        </div>
+
+        <div>
+          <label for="login-password" class="block text-[13px] font-bold text-[#1E1B3A] mb-1.5">Password</label>
+          <div class="relative">
+            <i data-lucide="shield-check" class="w-4 h-4 text-[#8E8AA6] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input type="password" id="login-password" required autocomplete="current-password" placeholder="Masukkan password"
+              class="login-input w-full pl-11 pr-12 py-3.5 text-[13.5px] font-medium placeholder:text-[#9893B0]">
+            <button type="button" onclick="toggleLoginPassword()" aria-label="Tampilkan atau sembunyikan password"
+              class="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#7B7694] hover:text-[#161426] p-1 cursor-pointer">
+              <i id="login-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <p id="login-feedback" class="hidden text-xs font-semibold text-[#BE123C] bg-[#FFF1F2] border border-[#FECDD3] rounded-xl px-3.5 py-2.5"></p>
+
+        <button type="submit" id="btn-login" class="login-btn-primary w-full py-3.5 px-5 font-display font-bold text-[14.5px] flex items-center justify-center gap-2 mt-2">
+          <span id="btn-login-text">Masuk ke Jokka-setda</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </form>
+
+      <div class="mt-3">
+        <button type="button" onclick="installPwaApp()" class="login-btn-install w-full py-3.5 px-4 text-[13px] font-bold flex items-center justify-center gap-2">
+          <i data-lucide="smartphone" class="w-4 h-4 text-[#6556E8]"></i>
+          <span>Install Aplikasi JOKKA-SETDA ke Perangkat</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN APPLICATION SHELL (#app-shell)                                   -->
+  <!-- ===================================================================== -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col lg:flex-row">
+
+    <!-- DESKTOP LEFT SIDEBAR (COLLAPSIBLE 240px <-> 78px) -->
+    <aside id="desktop-sidebar-aside" class="hidden lg:flex lg:w-[240px] lg:flex-col lg:fixed lg:inset-y-0 lg:p-3.5 z-30 transition-all duration-200 no-print">
+      <div class="bento-sidebar rounded-[26px] h-full flex flex-col justify-between p-3 text-[#1E1B3A] overflow-hidden">
+        <div class="overflow-y-auto overflow-x-hidden pr-0.5">
+          <!-- Sidebar Top Collapse Toggle -->
+          <div id="sidebar-top-row" class="flex items-center justify-between px-1 pb-2">
+            <span class="sidebar-label font-display font-extrabold text-[11px] uppercase tracking-wider text-[#3F3A63]">Menu Utama</span>
+            <button type="button" onclick="toggleSidebar()" title="Ciutkan / Lebarkan Sidebar"
+              class="w-8 h-8 rounded-xl bg-white/80 hover:bg-white text-[#635BFF] flex items-center justify-center shadow-2xs transition-all cursor-pointer shrink-0">
+              <i id="sidebar-collapse-icon" data-lucide="panel-left-close" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Administrator Profile Header with Administrative Icons -->
+          <div class="flex flex-col items-center text-center pt-1 pb-4">
+            <div class="relative mb-2.5">
+              <div id="sidebar-avatar" class="w-14 h-14 rounded-full bg-white border-2 border-white/90 shadow-sm flex items-center justify-center font-display font-extrabold text-base text-[#1E1B3A]">
+                AP
+              </div>
+              <span id="sidebar-avatar-badge-icon" class="w-6 h-6 rounded-full bg-[#635BFF] text-white border-2 border-white flex items-center justify-center absolute -bottom-1 -right-1 shadow-xs">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+              </span>
+            </div>
+
+            <div class="sidebar-label w-full px-1">
+              <div class="inline-flex items-center justify-center gap-1.5 max-w-full">
+                <span id="sidebar-name-icon" class="w-5 h-5 rounded-lg bg-white/85 text-[#635BFF] flex items-center justify-center shrink-0 shadow-2xs">
+                  <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                </span>
+                <p id="sidebar-name" class="font-display font-extrabold text-[13px] text-[#1E1B3A] leading-snug truncate">Admin Pengelola Armada</p>
+              </div>
+              <p id="sidebar-jabatan" class="text-[11px] font-medium text-[#464166] mt-0.5 leading-tight truncate">Admin Pengelola Kendaraan Dinas</p>
+              <span id="sidebar-role-badge" class="mt-2 inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-white text-[#635BFF] text-[9.5px] font-extrabold uppercase tracking-wider shadow-2xs">
+                <i data-lucide="badge-check" class="w-3 h-3"></i>
+                <span id="sidebar-role-text">ADMIN PENGELOLA</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Vertical Menu List -->
+          <nav id="desktop-nav" class="mt-1 space-y-1.5"></nav>
+        </div>
+
+        <!-- Bottom Brand Card & Logout Button -->
+        <div class="space-y-2 pt-3">
+          <div class="sidebar-label rounded-2xl bg-[#FDECE4] border border-white/80 p-3 text-center shadow-2xs">
+            <div class="w-7 h-7 mx-auto mb-1 rounded-full bg-white flex items-center justify-center text-[#E06D53] shadow-2xs">
+              <i data-lucide="car" class="w-3.5 h-3.5"></i>
+            </div>
+            <p class="font-display font-extrabold text-[11px] text-[#1E1B3A]">JOKKA-SETDA</p>
+            <p class="text-[10px] font-medium text-[#7C5A4F]">Armada Dinas Kab. Soppeng</p>
+          </div>
+          <button type="button" onclick="handleLogout()" title="Keluar"
+            class="btn-soft w-full py-2.5 px-3 rounded-xl text-xs font-bold text-[#1E1B3A] flex items-center justify-center gap-2">
+            <i data-lucide="log-out" class="w-4 h-4 text-[#F43F5E] shrink-0"></i>
+            <span class="sidebar-label">Keluar</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MOBILE DRAWER SIDEBAR -->
+    <div id="mobile-drawer-overlay" onclick="closeMobileDrawer()" class="hidden fixed inset-0 z-40 bg-[#1E1B3A]/40 backdrop-blur-xs lg:hidden no-print"></div>
+    <aside id="mobile-drawer" class="fixed inset-y-0 left-0 w-68 p-3 z-50 -translate-x-full transition-transform duration-200 lg:hidden no-print">
+      <div class="bento-sidebar rounded-[24px] h-full flex flex-col justify-between p-4 text-[#1E1B3A]">
+        <div class="overflow-y-auto">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/50">
+            <span class="font-display font-extrabold text-sm text-[#1E1B3A]">JOKKA-SETDA</span>
+            <button type="button" onclick="closeMobileDrawer()" class="w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-[#1E1B3A]">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="flex items-center gap-3 pb-4">
+            <div id="mobile-drawer-avatar" class="w-11 h-11 rounded-full bg-white flex items-center justify-center font-display font-extrabold text-sm text-[#635BFF] shrink-0">AP</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <i id="mobile-drawer-name-icon" data-lucide="shield-check" class="w-3.5 h-3.5 text-[#635BFF] shrink-0"></i>
+                <p id="mobile-drawer-name" class="font-display font-extrabold text-xs text-[#1E1B3A] truncate">Admin</p>
+              </div>
+              <p id="mobile-drawer-role" class="text-[10px] font-bold text-[#635BFF] truncate mt-0.5">ADMIN PENGELOLA</p>
+            </div>
+          </div>
+          <nav id="mobile-drawer-nav" class="space-y-1.5"></nav>
+        </div>
+        <button type="button" onclick="handleLogout()" class="btn-soft w-full py-2.5 px-3 rounded-xl text-xs font-bold text-[#F43F5E] flex items-center justify-center gap-2">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- CONTENT WRAPPER -->
+    <div id="main-content-wrapper" class="flex-1 lg:pl-[240px] flex flex-col min-h-screen pb-20 lg:pb-8 transition-all duration-200">
+
+      <!-- TOP UTILITY BAR WITH SIDEBAR TOGGLE BUTTON -->
+      <header class="sticky top-0 z-20 bg-[#F8F7FC]/90 backdrop-blur-md px-4 sm:px-6 lg:px-7 py-3.5 flex items-center justify-between gap-3 no-print">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" id="btnToggleSidebar" onclick="toggleSidebar()" aria-label="Toggle Sidebar" title="Buka / Tutup Sidebar"
+            class="btn-soft w-10 h-10 rounded-xl flex items-center justify-center text-[#1E1B3A] shrink-0">
+            <i data-lucide="menu" class="w-5 h-5 text-[#635BFF]"></i>
+          </button>
+          <div class="min-w-0">
+            <h1 id="top-page-title" class="font-display text-lg sm:text-[21px] font-extrabold text-[#1E1B3A] tracking-tight truncate">Dashboard</h1>
+            <p id="top-page-subtitle" class="hidden sm:block text-xs font-medium text-[#8E8AA6] truncate">Ringkasan Armada, Grafik Penggunaan &amp; Jadwal Google Calendar</p>
+          </div>
+        </div>
+
+        <!-- Center/Right Search + Utility Controls -->
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <div class="hidden md:flex items-center w-60 xl:w-76 relative">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-[#8E8AA6] absolute left-3.5 pointer-events-none"></i>
+            <input type="text" id="global-search-input" oninput="handleGlobalSearch(this.value)"
+              placeholder="Cari plat DW ... C, bagian, tujuan..."
+              class="bento-input w-full pl-9 pr-4 py-2 rounded-full text-xs font-medium">
+          </div>
+
+          <span id="cloud-sync-pill" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#ECE9F6] text-[11px] font-bold text-[#5D5975]">
+            <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span id="cloud-status-text">Mode Lokal</span>
+          </span>
+
+          <button type="button" onclick="installPwaApp()" title="Install App"
+            class="btn-soft px-3.5 py-2 rounded-full text-xs font-bold text-[#1E1B3A] hidden sm:inline-flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5 text-[#635BFF]"></i>
+            <span>Install App</span>
+          </button>
+
+          <button type="button" onclick="navigateTo('laporan')" title="Laporan"
+            class="btn-soft px-3.5 py-2 rounded-full text-xs font-bold text-[#1E1B3A] inline-flex items-center gap-1.5">
+            <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 text-[#635BFF]"></i>
+            <span class="hidden sm:inline">Laporan</span>
+          </button>
+
+          <button type="button" onclick="openNotificationsModal()" title="Notifikasi"
+            class="btn-soft w-9 h-9 rounded-full flex items-center justify-center relative text-[#1E1B3A]">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span id="notif-badge" class="hidden -top-1 -right-1 absolute min-w-[17px] h-[17px] px-1 rounded-full bg-[#F43F5E] text-white text-[9.5px] font-extrabold flex items-center justify-center shadow-2xs">0</span>
+          </button>
+
+          <button type="button" id="btn-sync-refresh" onclick="triggerManualSync()" title="Sinkronkan Database"
+            class="btn-soft w-9 h-9 rounded-full flex items-center justify-center relative text-[#1E1B3A]">
+            <i id="sync-refresh-icon" data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- MOBILE SEARCH BAR -->
+      <div class="md:hidden px-4 pb-3 no-print">
+        <div class="relative">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-[#8E8AA6] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input type="text" oninput="handleGlobalSearch(this.value)"
+            placeholder="Cari plat DW ... C, bagian, tujuan..."
+            class="bento-input w-full pl-9 pr-4 py-2 rounded-full text-xs font-medium">
+        </div>
+      </div>
+
+      <!-- DYNAMIC MAIN VIEW -->
+      <main id="main-view" class="flex-1 px-4 sm:px-6 lg:px-7 max-w-[1400px] w-full mx-auto space-y-4 sm:space-y-5"></main>
+    </div>
+
+    <!-- MOBILE BOTTOM BAR -->
+    <nav class="lg:hidden fixed bottom-2 inset-x-2 z-30 bento-card rounded-2xl px-1.5 py-1.5 no-print overflow-x-auto">
+      <div id="mobile-nav" class="flex items-center justify-between gap-1 min-w-max mx-auto"></div>
+    </nav>
+  </div>
+
+  <!-- MODAL CONTAINER -->
+  <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-[#1E1B3A]/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bento-card w-full sm:max-w-2xl rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col overflow-hidden animate-bento">
+      <div class="px-6 py-4 bg-[#F3F0FF] border-b border-[#E5E0FF] flex items-center justify-between shrink-0 no-print">
+        <h3 id="modal-heading" class="font-display font-extrabold text-base text-[#1E1B3A]">Modal</h3>
+        <button type="button" onclick="closeModal()" class="btn-soft w-8 h-8 rounded-full flex items-center justify-center text-[#1E1B3A]">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modal-content" class="p-5 sm:p-6 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <script>
+    // =======================================================================
+    // KONFIGURASI GOOGLE APPS SCRIPT WEB APP (SINGLE SOURCE OF TRUTH)
+    // =======================================================================
+    // Tempelkan URL Web App (/exec) dari Google Apps Script di bawah ini
+    // agar aplikasi di GitHub/Vercel tersinkronisasi penuh dengan Google Sheets & Calendar:
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxLnzGEqcVAJwaco2Ct68_QX-l_R4U7pO5vqChN6IgcGqNIeDn8-7y--38p_K6g9tOZ/exec";
+
+    const STORAGE_KEYS = {
+      STATE: 'jokka_setda_v5_clean',
+      SESSION: 'jokka_setda_v5_session',
+      SIDEBAR: 'jokka_setda_v5_sidebar'
+    };
+
+    const DEFAULT_USERS = [
+      {
+        ID_User: 'USR-01',
+        Username: 'admin',
+        Password: 'edudigital',
+        Nama_Lengkap: 'Admin Pengelola Armada',
+        NIP: '199204152019031004',
+        Pangkat_Golongan: 'Penata Muda Tk. I (III/b)',
+        Jabatan: 'Admin Pengelola Kendaraan Dinas',
+        Role: 'Admin'
+      },
+      {
+        ID_User: 'USR-02',
+        Username: 'kabag',
+        Password: 'edudigital',
+        Nama_Lengkap: 'Andi Muhammad Yusuf, S.STP, M.Si',
+        NIP: '198307152003121002',
+        Pangkat_Golongan: 'Pembina Tk. I (IV/b)',
+        Jabatan: 'Kepala Bagian Umum dan Protokol',
+        Role: 'Kabag'
+      }
+    ];
+
+    const DEFAULT_ARMADA = [
+      {
+        ID_Mobil: 'MBL-01',
+        Nama_Kendaraan: 'Toyota Kijang Innova Zenix V Hybrid',
+        Plat_Nomor: 'DW 1 C',
+        Jenis: 'MPV',
+        Kapasitas: '7 Penumpang',
+        Tahun: '2024',
+        Status: 'Tersedia'
+      },
+      {
+        ID_Mobil: 'MBL-02',
+        Nama_Kendaraan: 'Mitsubishi Pajero Sport Dakar',
+        Plat_Nomor: 'DW 2 C',
+        Jenis: 'SUV',
+        Kapasitas: '7 Penumpang',
+        Tahun: '2023',
+        Status: 'Tersedia'
+      },
+      {
+        ID_Mobil: 'MBL-03',
+        Nama_Kendaraan: 'Toyota Avanza Veloz Q CVT',
+        Plat_Nomor: 'DW 1045 C',
+        Jenis: 'MPV',
+        Kapasitas: '7 Penumpang',
+        Tahun: '2023',
+        Status: 'Tersedia'
+      },
+      {
+        ID_Mobil: 'MBL-04',
+        Nama_Kendaraan: 'Toyota Hilux Double Cabin 4x4',
+        Plat_Nomor: 'DW 8012 C',
+        Jenis: 'Pick Up',
+        Kapasitas: '5 Penumpang',
+        Tahun: '2022',
+        Status: 'Tersedia'
+      }
+    ];
+
+    const DEFAULT_FORMAT_SURAT = {
+      instansi1: 'PEMERINTAH KABUPATEN SOPPENG',
+      instansi2: 'SEKRETARIAT DAERAH',
+      alamat: 'Jl. Salotungo, Lalabata Rilau, Kec. Lalabata, Kabupaten Soppeng, Sulawesi Selatan 90811',
+      kontak: 'Laman: setda.soppengkab.go.id | Pos-el: setda@soppengkab.go.id',
+      tampilkanLogo: true,
+      logoCustomDataUrl: '',
+      kodeSurat: '024',
+      kodeUnit: 'BAST-UMUM',
+      judulBAST: 'BERITA ACARA SERAH TERIMA KENDARAAN DINAS',
+      dasarHukum: 'Peraturan Bupati Soppeng tentang Pedoman Tata Naskah Dinas dan Pengelolaan Kendaraan Dinas Operasional di Lingkungan Pemerintah Kabupaten Soppeng.',
+      ketentuanList: [
+        'Kendaraan dinas digunakan semata-mata untuk kepentingan tugas kedinasan sesuai Surat Perintah Tugas (SPT).',
+        'Peminjam wajib menjaga kebersihan, keamanan, dan kelengkapan surat-surat kendaraan (STNK).',
+        'Kendaraan dikembalikan tepat waktu beserta pengisian bahan bakar (BBM) sesuai pemakaian.'
+      ],
+      tempatTtd: 'Watansoppeng',
+      jabatanTtd1: 'Menyetujui,',
+      jabatanTtd2: 'Kepala Bagian Umum dan Protokol',
+      jabatanTtd3: 'Sekretariat Daerah Kabupaten Soppeng',
+      namaPejabat: 'Andi Muhammad Yusuf, S.STP, M.Si',
+      pangkatPejabat: 'Pembina Tk. I (IV/b)',
+      nipPejabat: '198307152003121002'
+    };
+
+    const store = {
+      users: JSON.parse(JSON.stringify(DEFAULT_USERS)),
+      armada: JSON.parse(JSON.stringify(DEFAULT_ARMADA)),
+      peminjaman: [],
+      calendarId: 'primary',
+      gasWebAppUrl: (typeof GAS_WEBAPP_URL === 'string' ? GAS_WEBAPP_URL.trim() : ''),
+      formatSurat: JSON.parse(JSON.stringify(DEFAULT_FORMAT_SURAT))
+    };
+
+    let currentUser = null;
+    let activeTab = 'dashboard';
+    let editSubTab = 'peminjaman';
+    let sidebarCollapsed = false;
+    let globalSearchTerm = '';
+    let armadaStatusFilter = 'Semua';
+    let riwayatStatusFilter = 'Semua';
+    let laporanFilter = {
+      startDate: '',
+      endDate: '',
+      status: 'Semua',
+      idMobil: 'Semua'
+    };
+    let selectedMobilForBooking = '';
+    let calMonth = new Date().getMonth();
+    let calYear = new Date().getFullYear();
+
+    function sanitizeArmadaStatus(st) {
+      return st === 'Digunakan' ? 'Digunakan' : 'Tersedia';
+    }
+
+    function offsetDateTimeStr(daysOffset, timeStr) {
+      const d = new Date();
+      d.setDate(d.getDate() + daysOffset);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}T${timeStr}`;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.STATE);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.users) && parsed.users.length >= 2) {
+            store.users = parsed.users.filter(u => u.Role === 'Admin' || u.Role === 'Kabag');
+          }
+          if (Array.isArray(parsed.armada) && parsed.armada.length > 0) {
+            store.armada = parsed.armada.map(m => ({
+              ID_Mobil: m.ID_Mobil,
+              Nama_Kendaraan: m.Nama_Kendaraan,
+              Plat_Nomor: m.Plat_Nomor,
+              Jenis: m.Jenis || 'MPV',
+              Kapasitas: m.Kapasitas || '7 Penumpang',
+              Tahun: String(m.Tahun || '2024'),
+              Status: sanitizeArmadaStatus(m.Status)
+            }));
+          }
+          if (Array.isArray(parsed.peminjaman)) {
+            store.peminjaman = parsed.peminjaman;
+          }
+          if (parsed.calendarId) store.calendarId = parsed.calendarId;
+          if (!store.gasWebAppUrl && parsed.gasWebAppUrl) {
+            store.gasWebAppUrl = parsed.gasWebAppUrl;
+          }
+          if (parsed.formatSurat && typeof parsed.formatSurat === 'object') {
+            store.formatSurat = { ...DEFAULT_FORMAT_SURAT, ...parsed.formatSurat };
+          }
+        }
+        sidebarCollapsed = localStorage.getItem(STORAGE_KEYS.SIDEBAR) === '1';
+      } catch (err) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.STATE, JSON.stringify({
+          users: store.users,
+          armada: store.armada,
+          peminjaman: store.peminjaman,
+          calendarId: store.calendarId,
+          gasWebAppUrl: store.gasWebAppUrl,
+          formatSurat: store.formatSurat
+        }));
+      } catch (err) {}
+    }
+
+    loadState();
+
+    // =======================================================================
+    // UNIFIED CLOUD-FIRST SYNC (GOOGLE APPS SCRIPT + VERCEL + LOCAL CACHE)
+    // =======================================================================
+    function isInsideGasIframe() {
+      try {
+        return Boolean(typeof google !== 'undefined' && google.script && google.script.run);
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function hasGasUrl() {
+      return Boolean(store.gasWebAppUrl && /^https?:\/\//i.test(store.gasWebAppUrl));
+    }
+
+    function isCloudConnected() {
+      return isInsideGasIframe() || hasGasUrl();
+    }
+
+    function runGasServerFunction(fnName, ...args) {
+      return new Promise((resolve, reject) => {
+        try {
+          google.script.run
+            .withSuccessHandler(res => resolve(res))
+            .withFailureHandler(err => reject(err))
+            [fnName](...args);
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function applyGasSnapshot(payload) {
+      if (!payload || typeof payload !== 'object') return;
+      const data = payload.data || payload;
+
+      if (Array.isArray(data.users) && data.users.length >= 2) {
+        store.users = data.users.map(u => {
+          const role = u.role || u.Role || 'Admin';
+          const existing = store.users.find(x => x.Role === role || x.Username === (u.username || u.Username));
+          return {
+            ID_User: u.id || u.ID_User || existing?.ID_User || 'USR',
+            Username: u.username || u.Username || existing?.Username || '',
+            Password: u.password || u.Password || existing?.Password || 'edudigital',
+            Nama_Lengkap: u.nama || u.Nama_Lengkap || existing?.Nama_Lengkap || '',
+            NIP: u.nip || u.NIP || existing?.NIP || '-',
+            Pangkat_Golongan: existing?.Pangkat_Golongan || '',
+            Jabatan: u.jabatan || u.Jabatan || existing?.Jabatan || '',
+            Role: role
+          };
+        });
+      }
+
+      if (Array.isArray(data.armada)) {
+        store.armada = data.armada.map(a => ({
+          ID_Mobil: a.id || a.ID_Mobil,
+          Nama_Kendaraan: a.nama || a.Nama_Kendaraan,
+          Plat_Nomor: a.plat || a.Plat_Nomor,
+          Jenis: a.jenis || a.Jenis || 'MPV',
+          Kapasitas: typeof a.kapasitas === 'number' ? `${a.kapasitas} Penumpang` : (a.kapasitas || a.Kapasitas || '7 Penumpang'),
+          Tahun: String(a.tahun || a.Tahun || '2024'),
+          Status: sanitizeArmadaStatus(a.status || a.Status)
+        }));
+      }
+
+      if (Array.isArray(data.peminjaman)) {
+        store.peminjaman = data.peminjaman.map(p => ({
+          ID_Pinjam: p.id || p.ID_Pinjam,
+          Tanggal_Pengajuan: p.tglAjuan || p.Tanggal_Pengajuan || '',
+          Nama_Pemohon: p.pemohon || p.Nama_Pemohon || '',
+          NIP: p.nip || p.NIP || '-',
+          Bagian_Unit: p.bagian || p.Bagian_Unit || '',
+          ID_Mobil: p.idMobil || p.ID_Mobil || '',
+          Kendaraan_Plat: p.kendaraanPlat || p.Kendaraan_Plat || '',
+          Tanggal_Mulai: p.mulai || p.Tanggal_Mulai || '',
+          Tanggal_Selesai: p.selesai || p.Tanggal_Selesai || '',
+          Tujuan_Dinas: p.tujuan || p.Tujuan_Dinas || '',
+          Driver: p.driver || p.Driver || '',
+          Keperluan: p.keperluan || p.Keperluan || '',
+          Status_Pinjam: p.status || p.Status_Pinjam || 'Pending',
+          Catatan_Admin: p.catatan || p.Catatan_Admin || '',
+          Level_BBM: p.bbm || p.Level_BBM || '',
+          Kondisi_Kembali: p.kondisi || p.Kondisi_Kembali || '',
+          Link_Calendar: p.calLink || p.Link_Calendar || ''
+        }));
+      }
+
+      if (data.calendarId) store.calendarId = data.calendarId;
+      if (data.formatSurat && typeof data.formatSurat === 'object') {
+        const fs = data.formatSurat;
+        store.formatSurat = {
+          ...DEFAULT_FORMAT_SURAT,
+          ...store.formatSurat,
+          ...fs,
+          instansi1: fs.instansi1 || fs.pemda || store.formatSurat.instansi1,
+          instansi2: fs.instansi2 || fs.instansi || store.formatSurat.instansi2,
+          kodeSurat: fs.kodeSurat || fs.kodeKlasifikasi || store.formatSurat.kodeSurat,
+          judulBAST: fs.judulBAST || fs.judulBast || store.formatSurat.judulBAST,
+          jabatanTtd2: fs.jabatanTtd2 || fs.jabatanTtd || store.formatSurat.jabatanTtd2,
+          namaPejabat: fs.namaPejabat || fs.namaTtd || store.formatSurat.namaPejabat,
+          pangkatPejabat: fs.pangkatPejabat || fs.pangkatTtd || store.formatSurat.pangkatPejabat,
+          nipPejabat: fs.nipPejabat || fs.nipTtd || store.formatSurat.nipPejabat,
+          tampilkanLogo: typeof fs.tampilkanLogo === 'boolean' ? fs.tampilkanLogo : (typeof fs.showLogo === 'boolean' ? fs.showLogo : store.formatSurat.tampilkanLogo),
+          logoCustomDataUrl: fs.logoCustomDataUrl || fs.logoBase64 || store.formatSurat.logoCustomDataUrl
+        };
+      }
+
+      saveState();
+      updateSyncBadge();
+    }
+
+    async function syncMutationToGas(action, bodyData = {}) {
+      if (!isCloudConnected()) return { success: true, localOnly: true };
+
+      try {
+        let json = null;
+        if (isInsideGasIframe()) {
+          switch (action) {
+            case 'savePeminjaman':
+              json = await runGasServerFunction('savePeminjaman', bodyData.data);
+              break;
+            case 'updatePeminjaman':
+              json = await runGasServerFunction('updatePeminjaman', bodyData.data);
+              break;
+            case 'deletePeminjaman':
+              json = await runGasServerFunction('deletePeminjaman', bodyData.id);
+              break;
+            case 'verifikasiPeminjaman':
+              json = await runGasServerFunction('verifikasiPeminjaman', bodyData.id, bodyData.keputusan, bodyData.catatan);
+              break;
+            case 'selesaikanPeminjaman':
+              json = await runGasServerFunction('selesaikanPeminjaman', bodyData.id, bodyData.bbm, bodyData.kondisi);
+              break;
+            case 'saveArmada':
+              json = await runGasServerFunction('saveArmada', bodyData.data);
+              break;
+            case 'deleteArmada':
+              json = await runGasServerFunction('deleteArmada', bodyData.id);
+              break;
+            case 'updateUsers':
+              json = await runGasServerFunction('updateUsers', bodyData.users);
+              break;
+            case 'saveFormatSurat':
+              json = await runGasServerFunction('saveFormatSurat', bodyData.formatSurat, bodyData.calendarId);
+              break;
+            default:
+              json = await runGasServerFunction('getAllData');
+          }
+        } else {
+          const res = await fetchWithTimeout(store.gasWebAppUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action, calendarId: store.calendarId, ...bodyData })
+          }, 9000);
+          json = await res.json();
+        }
+
+        if (json && json.success) {
+          if (json.data) applyGasSnapshot(json.data);
+          updateNotificationBadge();
+          if (currentUser) renderActiveView();
+          return json;
+        }
+        return json || { success: false, message: 'Respons server tidak valid.' };
+      } catch (err) {
+        showToast('Perubahan disimpan lokal; gagal sinkron ke Google Sheets.', 'error');
+        return { success: false, message: err.toString() };
+      }
+    }
+
+    async function syncAllData(silent = true) {
+      updateSyncBadge();
+      if (!isCloudConnected()) {
+        if (!silent) {
+          renderActiveView();
+          showToast('Mode Lokal aktif (isi GAS_WEBAPP_URL untuk sinkronisasi Google Sheets).', 'info');
+        }
+        return false;
+      }
+
+      try {
+        let json = null;
+        if (isInsideGasIframe()) {
+          json = await runGasServerFunction('getAllData');
+        } else {
+          const sep = store.gasWebAppUrl.includes('?') ? '&' : '?';
+          const res = await fetchWithTimeout(`${store.gasWebAppUrl}${sep}action=getAll&t=${Date.now()}`, {}, 8000);
+          json = await res.json();
+        }
+
+        if (json && json.success) {
+          applyGasSnapshot(json);
+          updateNotificationBadge();
+          if (currentUser) {
+            const freshUser = store.users.find(u => u.Role === currentUser.Role);
+            if (freshUser) {
+              currentUser.Nama_Lengkap = freshUser.Nama_Lengkap;
+              currentUser.Jabatan = freshUser.Jabatan;
+              currentUser.NIP = freshUser.NIP;
+              updateProfileDisplay(currentUser);
+            }
+            renderActiveView();
+          }
+          if (!silent) showToast('Database Google Sheets berhasil disinkronkan.', 'success');
+          return true;
+        }
+        return false;
+      } catch (err) {
+        if (!silent) showToast('Gagal memuat pembaruan dari Google Sheets.', 'error');
+        return false;
+      }
+    }
+
+    async function triggerManualSync() {
+      const icon = document.getElementById('sync-refresh-icon');
+      if (icon) {
+        icon.classList.remove('spin-once');
+        void icon.offsetWidth;
+        icon.classList.add('spin-once');
+      }
+      await syncAllData(false);
+    }
+
+    function updateSyncBadge() {
+      const connected = isCloudConnected();
+      const label = connected
+        ? (isInsideGasIframe() ? 'Apps Script Live' : 'Google Sheets Live')
+        : 'Mode Lokal';
+      const dot = document.getElementById('cloud-status-dot');
+      const txt = document.getElementById('cloud-status-text');
+      if (dot) dot.className = `w-2 h-2 rounded-full ${connected ? 'bg-emerald-500' : 'bg-amber-400'}`;
+      if (txt) txt.textContent = label;
+    }
+
+    // =======================================================================
+    // SAFE SERVICE WORKER & PWA INSTALL PROMPT
+    // =======================================================================
+    function refreshIcons() {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      } catch (err) {}
+    }
+
+    function registerServiceWorkerSafely() {
+      try {
+        const href = window.location.href || '';
+        const isBlobOrFile = href.startsWith('blob:') || href.startsWith('file:');
+        const isLocalhost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+        const isHttps = window.location.protocol === 'https:';
+        if ('serviceWorker' in navigator && !isBlobOrFile && (isHttps || isLocalhost)) {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
+      } catch (err) {}
+    }
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    async function installPwaApp() {
+      if (!deferredPrompt) {
+        showToast('Gunakan menu browser (Tambah ke Layar Utama) untuk menginstal JOKKA-SETDA.', 'info');
+        return;
+      }
+      deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
+      if (choice.outcome === 'accepted') {
+        showToast('Aplikasi JOKKA-SETDA berhasil diinstal.', 'success');
+      }
+      deferredPrompt = null;
+    }
+
+    // =======================================================================
+    // SIDEBAR TOGGLE (DESKTOP COLLAPSE & MOBILE DRAWER)
+    // =======================================================================
+    function applySidebarCollapsedState() {
+      const aside = document.getElementById('desktop-sidebar-aside');
+      const wrapper = document.getElementById('main-content-wrapper');
+      const icon = document.getElementById('sidebar-collapse-icon');
+      const topRow = document.getElementById('sidebar-top-row');
+      const labels = document.querySelectorAll('.sidebar-label');
+
+      if (!aside || !wrapper) return;
+
+      if (sidebarCollapsed) {
+        aside.classList.remove('lg:w-[240px]');
+        aside.classList.add('lg:w-[82px]');
+        wrapper.classList.remove('lg:pl-[240px]');
+        wrapper.classList.add('lg:pl-[82px]');
+        if (topRow) {
+          topRow.classList.remove('justify-between');
+          topRow.classList.add('justify-center');
+        }
+        labels.forEach(el => el.classList.add('hidden'));
+        if (icon) icon.setAttribute('data-lucide', 'panel-left-open');
+      } else {
+        aside.classList.remove('lg:w-[82px]');
+        aside.classList.add('lg:w-[240px]');
+        wrapper.classList.remove('lg:pl-[82px]');
+        wrapper.classList.add('lg:pl-[240px]');
+        if (topRow) {
+          topRow.classList.remove('justify-center');
+          topRow.classList.add('justify-between');
+        }
+        labels.forEach(el => el.classList.remove('hidden'));
+        if (icon) icon.setAttribute('data-lucide', 'panel-left-close');
+      }
+      buildNavigation();
+    }
+
+    function toggleSidebar() {
+      if (window.innerWidth < 1024) {
+        const drawer = document.getElementById('mobile-drawer');
+        const isClosed = drawer && drawer.classList.contains('-translate-x-full');
+        if (isClosed) openMobileDrawer();
+        else closeMobileDrawer();
+        return;
+      }
+      sidebarCollapsed = !sidebarCollapsed;
+      try {
+        localStorage.setItem(STORAGE_KEYS.SIDEBAR, sidebarCollapsed ? '1' : '0');
+      } catch (err) {}
+      applySidebarCollapsedState();
+    }
+
+    function openMobileDrawer() {
+      document.getElementById('mobile-drawer-overlay')?.classList.remove('hidden');
+      document.getElementById('mobile-drawer')?.classList.remove('-translate-x-full');
+    }
+
+    function closeMobileDrawer() {
+      document.getElementById('mobile-drawer-overlay')?.classList.add('hidden');
+      document.getElementById('mobile-drawer')?.classList.add('-translate-x-full');
+    }
+
+    // =======================================================================
+    // AUTHENTICATION & USER PROFILE WITH ADMINISTRATIVE ICONS
+    // =======================================================================
+    function isAdmin() {
+      return currentUser && currentUser.Role === 'Admin';
+    }
+
+    function isKabag() {
+      return currentUser && currentUser.Role === 'Kabag';
+    }
+
+    function getShortRoleBadge(role) {
+      return role === 'Kabag' ? 'KABAG UMUM' : 'ADMIN PENGELOLA';
+    }
+
+    function getFullRoleTitle(role) {
+      return role === 'Kabag' ? 'Kepala Bagian Umum dan Protokol' : 'Admin Pengelola Kendaraan Dinas';
+    }
+
+    function getAdminRoleIconName(role) {
+      return role === 'Kabag' ? 'crown' : 'shield-check';
+    }
+
+    function toggleLoginPassword() {
+      const inp = document.getElementById('login-password');
+      const icon = document.getElementById('login-eye-icon');
+      if (!inp || !icon) return;
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        icon.setAttribute('data-lucide', 'eye-off');
+      } else {
+        inp.type = 'password';
+        icon.setAttribute('data-lucide', 'eye');
+      }
+      refreshIcons();
+    }
+
+    function setLoginLoading(loading) {
+      const btn = document.getElementById('btn-login');
+      const txt = document.getElementById('btn-login-text');
+      if (!btn || !txt) return;
+      btn.disabled = loading;
+      txt.textContent = loading ? 'Memverifikasi...' : 'Masuk ke Jokka-setda';
+    }
+
+    function setLoginFeedback(msg = '') {
+      const el = document.getElementById('login-feedback');
+      if (!el) return;
+      if (!msg) {
+        el.textContent = '';
+        el.classList.add('hidden');
+      } else {
+        el.textContent = msg;
+        el.classList.remove('hidden');
+      }
+    }
+
+    function handleLoginSubmit(e) {
+      if (e) e.preventDefault();
+      setLoginFeedback('');
+      const username = (document.getElementById('login-username')?.value || '').trim();
+      const password = (document.getElementById('login-password')?.value || '').trim();
+
+      if (!username || !password) {
+        setLoginFeedback('Harap isi Username dan Password.');
+        showToast('Harap isi Username dan Password.', 'error');
+        return;
+      }
+
+      setLoginLoading(true);
+      const match = store.users.find(
+        u => u.Username.toLowerCase() === username.toLowerCase() && u.Password === password
+      );
+      setLoginLoading(false);
+
+      if (!match) {
+        setLoginFeedback('Username atau Password tidak sesuai.');
+        showToast('Username atau Password tidak sesuai.', 'error');
+        return;
+      }
+
+      const safeUser = { ...match };
+      delete safeUser.Password;
+      enterApp(safeUser);
+
+      if (isCloudConnected()) {
+        syncAllData(true);
+      }
+    }
+
+    function updateProfileDisplay(user) {
+      const initials = (user.Nama_Lengkap || 'AP')
+        .split(' ')
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(w => w[0])
+        .join('')
+        .toUpperCase();
+
+      const badgeText = getShortRoleBadge(user.Role);
+      const roleIcon = getAdminRoleIconName(user.Role);
+
+      const av = document.getElementById('sidebar-avatar');
+      const avBadge = document.getElementById('sidebar-avatar-badge-icon');
+      const nmIcon = document.getElementById('sidebar-name-icon');
+      const nm = document.getElementById('sidebar-name');
+      const jb = document.getElementById('sidebar-jabatan');
+      const roleTxt = document.getElementById('sidebar-role-text');
+
+      if (av) av.textContent = initials || 'AP';
+      if (avBadge) avBadge.innerHTML = `<i data-lucide="${roleIcon}" class="w-3.5 h-3.5"></i>`;
+      if (nmIcon) nmIcon.innerHTML = `<i data-lucide="${roleIcon}" class="w-3.5 h-3.5"></i>`;
+      if (nm) nm.textContent = user.Nama_Lengkap;
+      if (jb) jb.textContent = user.Jabatan;
+      if (roleTxt) roleTxt.textContent = badgeText;
+
+      const mAv = document.getElementById('mobile-drawer-avatar');
+      const mNmIcon = document.getElementById('mobile-drawer-name-icon');
+      const mNm = document.getElementById('mobile-drawer-name');
+      const mRl = document.getElementById('mobile-drawer-role');
+      if (mAv) mAv.textContent = initials || 'AP';
+      if (mNmIcon) mNmIcon.setAttribute('data-lucide', roleIcon);
+      if (mNm) mNm.textContent = user.Nama_Lengkap;
+      if (mRl) mRl.textContent = badgeText;
+      refreshIcons();
+    }
+
+    function enterApp(user) {
+      currentUser = user;
+      try {
+        sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(user));
+      } catch (err) {}
+
+      document.getElementById('login-screen')?.classList.add('hidden');
+      document.getElementById('app-shell')?.classList.remove('hidden');
+
+      updateProfileDisplay(user);
+      updateSyncBadge();
+      applySidebarCollapsedState();
+      updateNotificationBadge();
+      navigateTo('dashboard');
+      showToast(`Selamat datang, ${user.Nama_Lengkap}.`, 'success');
+    }
+
+    function handleLogout() {
+      currentUser = null;
+      closeMobileDrawer();
+      try {
+        sessionStorage.removeItem(STORAGE_KEYS.SESSION);
+      } catch (err) {}
+      document.getElementById('app-shell')?.classList.add('hidden');
+      document.getElementById('login-screen')?.classList.remove('hidden');
+      const pw = document.getElementById('login-password');
+      if (pw) pw.value = '';
+      setLoginLoading(false);
+      refreshIcons();
+      showToast('Anda telah keluar dari sistem.', 'info');
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =======================================================================
+    // NAVIGATION
+    // =======================================================================
+    function getMenuItems() {
+      if (isKabag()) {
+        return [
+          { id: 'dashboard', label: 'Dashboard', short: 'Dashboard', icon: 'layout-dashboard', desc: 'Ringkasan Armada, Grafik Penggunaan & Jadwal Google Calendar' },
+          { id: 'riwayat', label: 'Riwayat & Kembali', short: 'Verifikasi', icon: 'history', desc: 'Verifikasi Persetujuan Kabag, Riwayat, e-BAST & Pengembalian' },
+          { id: 'kalender', label: 'Jadwal Kalender', short: 'Kalender', icon: 'calendar', desc: 'Kalender Bulanan & Jadwal Terintegrasi Google Calendar' },
+          { id: 'armada', label: 'Armada Kendaraan', short: 'Armada', icon: 'car', desc: 'Daftar Mobil Dinas Setda Kabupaten Soppeng' },
+          { id: 'format', label: 'Format Surat', short: 'Format', icon: 'file-text', desc: 'Kop Surat, Lambang Daerah, Ketentuan & Penandatangan' },
+          { id: 'laporan', label: 'Laporan', short: 'Laporan', icon: 'bar-chart-3', desc: 'Rekapitulasi Peminjaman, Cetak, PDF & CSV' }
+        ];
+      }
+
+      return [
+        { id: 'dashboard', label: 'Dashboard', short: 'Dashboard', icon: 'layout-dashboard', desc: 'Ringkasan Armada, Grafik Penggunaan & Jadwal Google Calendar' },
+        { id: 'ajukan', label: 'Ajukan Pinjam', short: 'Ajukan', icon: 'file-plus-2', desc: 'Form Permohonan Peminjaman & Deteksi Bentrok Jadwal' },
+        { id: 'edit', label: 'Edit Data', short: 'Edit Data', icon: 'edit-3', desc: 'Kelola Data Peminjaman, Profil Pejabat/Admin & Armada' },
+        { id: 'riwayat', label: 'Riwayat & Kembali', short: 'Riwayat', icon: 'history', desc: 'Riwayat Peminjaman, Pengembalian Unit, Edit, Hapus & e-BAST' },
+        { id: 'kalender', label: 'Jadwal Kalender', short: 'Kalender', icon: 'calendar', desc: 'Kalender Bulanan & Jadwal Terintegrasi Google Calendar' },
+        { id: 'armada', label: 'Armada Kendaraan', short: 'Armada', icon: 'car', desc: 'Daftar & Manajemen Mobil Dinas Setda Kabupaten Soppeng' },
+        { id: 'format', label: 'Format Surat', short: 'Format', icon: 'file-text', desc: 'Kop Surat, Lambang Daerah, Ketentuan & Penandatangan' }
+      ];
+    }
+
+    function buildNavigation() {
+      const items = getMenuItems();
+      const dNav = document.getElementById('desktop-nav');
+      const mDrawerNav = document.getElementById('mobile-drawer-nav');
+      const mNav = document.getElementById('mobile-nav');
+
+      if (dNav) {
+        dNav.innerHTML = items.map(item => {
+          const active = activeTab === item.id;
+          return `
+            <button type="button" onclick="navigateTo('${item.id}')" title="${escapeHtml(item.label)}"
+              class="w-full flex items-center ${sidebarCollapsed ? 'justify-center px-2' : 'gap-2.5 px-3'} py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer ${
+                active
+                  ? 'bg-white text-[#1E1B3A] shadow-sm'
+                  : 'text-[#2D284E]/85 hover:bg-white/45'
+              }">
+              <span class="w-7 h-7 rounded-xl flex items-center justify-center shrink-0 ${
+                active ? 'bg-[#635BFF] text-white' : 'bg-white/60 text-[#3F3A63]'
+              }">
+                <i data-lucide="${item.icon}" class="w-3.5 h-3.5"></i>
+              </span>
+              <span class="truncate ${sidebarCollapsed ? 'hidden' : ''}">${item.label}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      if (mDrawerNav) {
+        mDrawerNav.innerHTML = items.map(item => {
+          const active = activeTab === item.id;
+          return `
+            <button type="button" onclick="navigateTo('${item.id}'); closeMobileDrawer();"
+              class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer ${
+                active
+                  ? 'bg-white text-[#1E1B3A] shadow-sm'
+                  : 'text-[#2D284E]/85 hover:bg-white/45'
+              }">
+              <span class="w-7 h-7 rounded-xl flex items-center justify-center shrink-0 ${
+                active ? 'bg-[#635BFF] text-white' : 'bg-white/60 text-[#3F3A63]'
+              }">
+                <i data-lucide="${item.icon}" class="w-3.5 h-3.5"></i>
+              </span>
+              <span class="truncate">${item.label}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      if (mNav) {
+        mNav.innerHTML = items.map(item => {
+          const active = activeTab === item.id;
+          return `
+            <button type="button" onclick="navigateTo('${item.id}')"
+              class="flex flex-col items-center justify-center px-3 py-1.5 rounded-xl transition-all shrink-0 cursor-pointer ${
+                active ? 'bg-[#635BFF] text-white' : 'text-[#5D5975]'
+              }">
+              <i data-lucide="${item.icon}" class="w-4 h-4 mb-0.5"></i>
+              <span class="text-[10px] font-bold truncate">${item.short}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      refreshIcons();
+    }
+
+    function navigateTo(tabId) {
+      activeTab = tabId;
+      const items = getMenuItems();
+      const meta = items.find(i => i.id === tabId) || {
+        label: 'Laporan',
+        desc: 'Rekapitulasi Peminjaman, Cetak, PDF & CSV'
+      };
+      const titleEl = document.getElementById('top-page-title');
+      const subEl = document.getElementById('top-page-subtitle');
+      if (titleEl) titleEl.textContent = tabId === 'laporan' ? 'Laporan' : meta.label;
+      if (subEl) subEl.textContent = tabId === 'laporan' ? 'Rekapitulasi Peminjaman, Cetak, PDF & CSV' : meta.desc;
+      buildNavigation();
+      renderActiveView();
+    }
+
+    function handleGlobalSearch(val) {
+      globalSearchTerm = (val || '').trim().toLowerCase();
+      renderActiveView();
+    }
+
+    function updateNotificationBadge() {
+      const pending = store.peminjaman.filter(p => p.Status_Pinjam === 'Pending').length;
+      const badge = document.getElementById('notif-badge');
+      if (!badge) return;
+      if (pending > 0) {
+        badge.textContent = pending;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function renderActiveView() {
+      const main = document.getElementById('main-view');
+      if (!main) return;
+
+      switch (activeTab) {
+        case 'dashboard':
+          main.innerHTML = renderDashboardView();
+          break;
+        case 'armada':
+          main.innerHTML = renderArmadaView();
+          break;
+        case 'ajukan':
+          main.innerHTML = renderAjukanView();
+          break;
+        case 'riwayat':
+          main.innerHTML = renderRiwayatView();
+          break;
+        case 'edit':
+          main.innerHTML = renderEditDataView();
+          break;
+        case 'kalender':
+          main.innerHTML = renderKalenderView();
+          break;
+        case 'laporan':
+          main.innerHTML = renderLaporanView();
+          break;
+        case 'format':
+          main.innerHTML = renderFormatSuratView();
+          break;
+        default:
+          main.innerHTML = renderDashboardView();
+      }
+      refreshIcons();
+    }
+
+    // =======================================================================
+    // VEHICLE STATUS RELEASE & DELETE BOOKING HELPERS
+    // =======================================================================
+    function releaseVehicleIfUnused(idMobil, excludeIdPinjam = '') {
+      if (!idMobil) return;
+      const hasOtherApproved = store.peminjaman.some(
+        p => p.ID_Pinjam !== excludeIdPinjam && p.ID_Mobil === idMobil && p.Status_Pinjam === 'Disetujui'
+      );
+      if (!hasOtherApproved) {
+        const idx = store.armada.findIndex(m => m.ID_Mobil === idMobil);
+        if (idx !== -1 && store.armada[idx].Status === 'Digunakan') {
+          store.armada[idx].Status = 'Tersedia';
+        }
+      }
+    }
+
+    function confirmDeleteBooking(idPinjam) {
+      const p = store.peminjaman.find(x => x.ID_Pinjam === idPinjam);
+      if (!p) return;
+
+      const willFreeUnit = p.Status_Pinjam === 'Disetujui';
+      openModal(`Hapus Permohonan ${p.ID_Pinjam}`, `
+        <div class="space-y-4 text-xs">
+          <div class="p-4 rounded-2xl kpi-peach text-[#1E1B3A] space-y-1.5">
+            <p class="font-display font-extrabold text-sm text-[#BE123C]">Konfirmasi Penghapusan Data</p>
+            <p>Apakah Anda yakin ingin menghapus data peminjaman ini?</p>
+            <div class="pt-2 border-t border-rose-200/80 space-y-0.5">
+              <p><strong>ID:</strong> ${escapeHtml(p.ID_Pinjam)}</p>
+              <p><strong>Pemohon:</strong> ${escapeHtml(p.Nama_Pemohon)} &bull; ${escapeHtml(p.Bagian_Unit)}</p>
+              <p><strong>Kendaraan:</strong> ${escapeHtml(p.Kendaraan_Plat)}</p>
+              <p><strong>Jadwal:</strong> ${formatDateTime(p.Tanggal_Mulai)} s/d ${formatDateTime(p.Tanggal_Selesai)}</p>
+            </div>
+            ${willFreeUnit ? `
+              <p class="pt-1.5 font-bold text-[#047857]">
+                Status kendaraan akan dikembalikan menjadi Tersedia apabila tidak ada jadwal Disetujui lain yang memakai unit tersebut.
+              </p>
+            ` : ''}
+          </div>
+
+          <div class="flex items-center justify-end gap-2.5">
+            <button type="button" onclick="closeModal()" class="btn-soft px-4 py-2.5 rounded-xl font-bold text-[#5D5975]">
+              Batal
+            </button>
+            <button type="button" onclick="executeDeleteBooking('${escapeHtml(p.ID_Pinjam)}')"
+              class="px-5 py-2.5 rounded-xl font-bold bg-[#F43F5E] text-white hover:bg-rose-600 transition-colors flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+              <span>Hapus</span>
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    async function executeDeleteBooking(idPinjam) {
+      const idx = store.peminjaman.findIndex(x => x.ID_Pinjam === idPinjam);
+      if (idx === -1) {
+        closeModal();
+        return;
+      }
+
+      const item = store.peminjaman[idx];
+      const idMobil = item.ID_Mobil;
+
+      closeModal();
+      store.peminjaman.splice(idx, 1);
+      releaseVehicleIfUnused(idMobil, idPinjam);
+      saveState();
+      updateNotificationBadge();
+      renderActiveView();
+
+      if (isCloudConnected()) {
+        await syncMutationToGas('deletePeminjaman', { id: idPinjam, idMobil });
+      }
+
+      showToast(`Permohonan ${idPinjam} berhasil dihapus.`, 'success');
+    }
+
+    // =======================================================================
+    // 1. DASHBOARD VIEW
+    // =======================================================================
+    function computeWeeklyActivity() {
+      const days = [
+        { label: 'Sen', full: 'Senin', color: '#6D5DF6', count: 0 },
+        { label: 'Sel', full: 'Selasa', color: '#F4A28C', count: 0 },
+        { label: 'Rab', full: 'Rabu', color: '#F6C85F', count: 0 },
+        { label: 'Kam', full: 'Kamis', color: '#67D5B5', count: 0 },
+        { label: 'Jum', full: 'Jumat', color: '#9AD0F5', count: 0 },
+        { label: 'Sab', full: 'Sabtu', color: '#C4B5FD', count: 0 },
+        { label: 'Min', full: 'Minggu', color: '#F7B2A3', count: 0 }
+      ];
+
+      store.peminjaman.forEach(p => {
+        const dt = new Date(p.Tanggal_Mulai || p.Tanggal_Pengajuan);
+        if (!isNaN(dt.getTime())) {
+          const jsDay = dt.getDay();
+          const idx = jsDay === 0 ? 6 : jsDay - 1;
+          days[idx].count += 1;
+        }
+      });
+
+      const maxVal = Math.max(...days.map(d => d.count), 1);
+      const hasAny = store.peminjaman.length > 0;
+      return days.map((d, i) => ({
+        ...d,
+        heightPct: hasAny
+          ? (d.count === 0 ? 14 : Math.max(26, Math.round((d.count / maxVal) * 100)))
+          : [44, 72, 34, 76, 62, 38, 28][i]
+      }));
+    }
+
+    function computeFleetDistribution() {
+      const total = store.armada.length;
+      const counts = { MPV: 0, SUV: 0, 'Pick Up': 0, Lainnya: 0 };
+
+      store.armada.forEach(m => {
+        const j = (m.Jenis || '').toLowerCase();
+        if (j === 'mpv') counts.MPV++;
+        else if (j === 'suv') counts.SUV++;
+        else if (j.includes('pick') || j.includes('cabin')) counts['Pick Up']++;
+        else counts.Lainnya++;
+      });
+
+      const categories = [
+        { label: 'MPV', count: counts.MPV, color: '#6D5DF6' },
+        { label: 'SUV', count: counts.SUV, color: '#F4A28C' },
+        { label: 'Pick Up', count: counts['Pick Up'], color: '#F6C85F' },
+        { label: 'Lainnya', count: counts.Lainnya, color: '#67D5B5' }
+      ].map(c => ({
+        ...c,
+        pct: total > 0 ? Math.round((c.count / total) * 100) : 0
+      }));
+
+      const radius = 40;
+      const circumference = 2 * Math.PI * radius;
+      let cumulativeOffset = 0;
+
+      const segments = categories
+        .filter(c => c.count > 0)
+        .map(c => {
+          const frac = c.count / total;
+          const dash = frac * circumference;
+          const seg = `
+            <circle cx="52" cy="52" r="${radius}" fill="transparent"
+              stroke="${c.color}" stroke-width="15"
+              stroke-dasharray="${dash.toFixed(2)} ${circumference.toFixed(2)}"
+              stroke-dashoffset="${(-cumulativeOffset).toFixed(2)}"
+              transform="rotate(-90 52 52)" />
+          `;
+          cumulativeOffset += dash;
+          return seg;
+        })
+        .join('');
+
+      return { total, categories, segments };
+    }
+
+    function renderDashboardView() {
+      const totalArmada = store.armada.length;
+      const tersedia = store.armada.filter(m => m.Status === 'Tersedia').length;
+      const digunakan = store.armada.filter(m => m.Status === 'Digunakan').length;
+      const menunggu = store.peminjaman.filter(p => p.Status_Pinjam === 'Pending').length;
+
+      const weekly = computeWeeklyActivity();
+      const dist = computeFleetDistribution();
+      const logoUrl = store.formatSurat.logoCustomDataUrl;
+      const roleIcon = getAdminRoleIconName(currentUser.Role);
+
+      const recentBookings = store.peminjaman
+        .filter(p => {
+          if (!globalSearchTerm) return true;
+          const q = globalSearchTerm;
+          return (
+            p.Kendaraan_Plat.toLowerCase().includes(q) ||
+            p.Bagian_Unit.toLowerCase().includes(q) ||
+            p.Nama_Pemohon.toLowerCase().includes(q) ||
+            p.Tujuan_Dinas.toLowerCase().includes(q) ||
+            p.ID_Pinjam.toLowerCase().includes(q)
+          );
+        })
+        .slice(0, 4);
+
+      return `
+        <div class="space-y-4 sm:space-y-5 animate-bento">
+          <!-- BARIS 1: PASTEL HERO WELCOME BANNER -->
+          <div class="bento-hero p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4 min-w-0">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/95 border border-white shadow-sm flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 64 64" class="w-11 h-11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M13 38L19 24C20.2 21 23.2 19 26.5 19H37.5C40.8 19 43.8 21 45 24L51 38C53.2 39.2 54.5 41.5 54.5 44.2V48.5C54.5 50.2 53.1 51.5 51.5 51.5H48C48 47.9 44.9 45 41 45C37.1 45 34 47.9 34 51.5H30C30 47.9 26.9 45 23 45C19.1 45 16 47.9 16 51.5H12.5C10.9 51.5 9.5 50.2 9.5 48.5V44.2C9.5 41.5 10.8 39.2 13 38Z" fill="#1E1B3A"/>
+                  <path d="M22 35L25.5 24.5H38.5L42 35H22Z" fill="#FFFFFF"/>
+                  <path d="M24 18C26.5 13.5 30 14 32 17C34 14 37.5 13.5 40 18" stroke="#635BFF" stroke-width="3.5" stroke-linecap="round"/>
+                  <circle cx="23" cy="50.5" r="3.5" fill="#F6C85F"/>
+                  <circle cx="41" cy="50.5" r="3.5" fill="#F6C85F"/>
+                </svg>
+              </div>
+
+              <div class="space-y-1.5 min-w-0">
+                <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/85 text-[#635BFF] text-[11px] font-bold">
+                  <i data-lucide="${roleIcon}" class="w-3.5 h-3.5"></i>
+                  <span>${escapeHtml(getFullRoleTitle(currentUser.Role))}</span>
+                </span>
+                <h2 class="font-display text-lg sm:text-2xl font-extrabold text-[#1E1B3A] tracking-tight flex items-center gap-2 flex-wrap">
+                  <span>Selamat Datang, ${escapeHtml(currentUser.Nama_Lengkap)}!</span>
+                </h2>
+                <p class="text-xs text-[#4C476B] leading-relaxed max-w-2xl">
+                  ${isKabag()
+                    ? `Tinjau dan verifikasi <strong>${menunggu}</strong> permohonan peminjaman mobil dinas Setda Soppeng serta pantau jadwal Google Calendar.`
+                    : 'Kelola pengajuan peminjaman mobil dinas bagian-bagian Setda Soppeng, profil pejabat/admin, status armada, serta jadwal Google Calendar.'
+                  }
+                </p>
+
+                <div class="flex flex-wrap items-center gap-2 pt-1.5">
+                  ${isAdmin() ? `
+                    <button type="button" onclick="navigateTo('ajukan')" class="btn-primary px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5">
+                      <i data-lucide="file-plus-2" class="w-3.5 h-3.5"></i>
+                      <span>Ajukan Peminjaman</span>
+                    </button>
+                    <button type="button" onclick="setEditSubTab('profil'); navigateTo('edit')" class="btn-soft px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5">
+                      <i data-lucide="user-check" class="w-3.5 h-3.5 text-[#635BFF]"></i>
+                      <span>Edit Profil &amp; Data</span>
+                    </button>
+                  ` : `
+                    <button type="button" onclick="navigateTo('riwayat')" class="btn-primary px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5">
+                      <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                      <span>Verifikasi (${menunggu})</span>
+                    </button>
+                  `}
+                  <button type="button" onclick="navigateTo('kalender')" class="btn-soft px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5">
+                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#635BFF]"></i>
+                    <span>Google Calendar</span>
+                  </button>
+                  <button type="button" onclick="navigateTo('format')" class="btn-soft px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5">
+                    <i data-lucide="file-text" class="w-3.5 h-3.5 text-[#635BFF]"></i>
+                    <span>Format Surat</span>
+                  </button>
+                  <button type="button" onclick="navigateTo('laporan')" class="btn-soft px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5">
+                    <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 text-[#635BFF]"></i>
+                    <span>Laporan PDF</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Identity Card -->
+            <div class="hidden sm:flex flex-col items-center justify-center rounded-2xl bg-white/65 border border-white/90 px-5 py-3.5 text-center shrink-0 min-w-[146px]">
+              <div class="w-10 h-10 rounded-xl bg-[#FFF6DC] border border-[#FDE7AA] flex items-center justify-center text-[#D99116] mb-1.5 overflow-hidden">
+                ${logoUrl
+                  ? `<img src="${logoUrl}" alt="Lambang Soppeng" class="w-8 h-8 object-contain">`
+                  : `<i data-lucide="landmark" class="w-5 h-5"></i>`
+                }
+              </div>
+              <p class="font-display font-extrabold text-xs text-[#1E1B3A]">Setda Soppeng</p>
+              <p class="text-[10px] font-medium text-[#6C6785]">Bumi Latemmamala</p>
+            </div>
+          </div>
+
+          <!-- BARIS 2: 4 PASTEL KPI BENTO CARDS -->
+          <div class="grid grid-cols-2 xl:grid-cols-4 gap-3.5 sm:gap-4">
+            <div onclick="navigateTo('armada')" class="kpi-lavender rounded-2xl p-4 sm:p-5 cursor-pointer bento-card-hover">
+              <div class="w-8 h-8 rounded-xl bg-[#635BFF] text-white flex items-center justify-center mb-3 shadow-2xs">
+                <i data-lucide="car" class="w-4 h-4"></i>
+              </div>
+              <p class="text-xs font-semibold text-[#4B466B]">Total Armada</p>
+              <p class="font-display text-2xl sm:text-[30px] font-extrabold text-[#1E1B3A] mt-0.5 tabular-nums">${totalArmada}</p>
+              <p class="text-[11px] font-bold text-[#635BFF] mt-1">Unit Mobil Dinas</p>
+            </div>
+
+            <div onclick="setArmadaFilter('Tersedia'); navigateTo('armada')" class="kpi-amber rounded-2xl p-4 sm:p-5 cursor-pointer bento-card-hover">
+              <div class="w-8 h-8 rounded-xl bg-[#E59A1C] text-white flex items-center justify-center mb-3 shadow-2xs">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              </div>
+              <p class="text-xs font-semibold text-[#7A5311]">Siap Digunakan</p>
+              <p class="font-display text-2xl sm:text-[30px] font-extrabold text-[#1E1B3A] mt-0.5 tabular-nums">${tersedia}</p>
+              <p class="text-[11px] font-bold text-[#C87D0A] mt-1">Tersedia di Pool</p>
+            </div>
+
+            <div onclick="setArmadaFilter('Digunakan'); navigateTo('armada')" class="kpi-sky rounded-2xl p-4 sm:p-5 cursor-pointer bento-card-hover">
+              <div class="w-8 h-8 rounded-xl bg-[#2B8AE2] text-white flex items-center justify-center mb-3 shadow-2xs">
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </div>
+              <p class="text-xs font-semibold text-[#235482]">Sedang Dinas</p>
+              <p class="font-display text-2xl sm:text-[30px] font-extrabold text-[#1E1B3A] mt-0.5 tabular-nums">${digunakan}</p>
+              <p class="text-[11px] font-bold text-[#1D74C6] mt-1">Dalam Tugas</p>
+            </div>
+
+            <div onclick="navigateTo('riwayat')" class="kpi-peach rounded-2xl p-4 sm:p-5 cursor-pointer bento-card-hover">
+              <div class="w-8 h-8 rounded-xl bg-[#E06D53] text-white flex items-center justify-center mb-3 shadow-2xs">
+                <i data-lucide="clock" class="w-4 h-4"></i>
+              </div>
+              <p class="text-xs font-semibold text-[#7E3727]">Menunggu Verifikasi</p>
+              <p class="font-display text-2xl sm:text-[30px] font-extrabold text-[#1E1B3A] mt-0.5 tabular-nums">${menunggu}</p>
+              <p class="text-[11px] font-bold text-[#C94F35] mt-1">Persetujuan Kabag</p>
+            </div>
+          </div>
+
+          <!-- BARIS 3: 2-COLUMN CHARTS -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+            <div class="lg:col-span-7 bento-card p-5 sm:p-6 flex flex-col justify-between">
+              <div class="flex items-start justify-between gap-2 mb-5">
+                <div>
+                  <h3 class="font-display text-[15px] font-bold text-[#1E1B3A]">Aktivitas Peminjaman Mingguan</h3>
+                  <p class="text-xs text-[#8E8AA6] mt-0.5">Intensitas perjalanan dinas per hari</p>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-[#F3F0FF] text-[#635BFF] text-[11px] font-bold shrink-0">
+                  Minggu Ini
+                </span>
+              </div>
+
+              <div class="h-44 pt-4 px-2 sm:px-5 flex items-end justify-between gap-3 sm:gap-5 border-b border-[#F2EFFA]">
+                ${weekly.map(d => `
+                  <div class="flex-1 flex flex-col items-center justify-end h-full group relative">
+                    <div class="opacity-0 group-hover:opacity-100 transition-opacity -top-2 absolute px-2 py-0.5 rounded-lg bg-[#1E1B3A] text-white text-[10px] font-bold whitespace-nowrap pointer-events-none z-10">
+                      ${d.full}: ${d.count} pinjam
+                    </div>
+                    <div style="height: ${d.heightPct}%; background: linear-gradient(180deg, ${d.color} 0%, ${d.color}CC 100%); box-shadow: 0 6px 14px ${d.color}40;"
+                      class="w-4 sm:w-5 rounded-full transition-all duration-300 group-hover:scale-110">
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="px-2 sm:px-5 pt-2 flex items-center justify-between gap-3 sm:gap-5">
+                ${weekly.map(d => `
+                  <span class="flex-1 text-center text-[11px] font-bold text-[#8E8AA6]">${d.label}</span>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bento-card p-5 sm:p-6 flex flex-col justify-between">
+              <div class="flex items-start justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="font-display text-[15px] font-bold text-[#1E1B3A]">Distribusi Unit Armada</h3>
+                  <p class="text-xs text-[#8E8AA6] mt-0.5">Sebaran kategori kendaraan dinas</p>
+                </div>
+                <button type="button" onclick="navigateTo('armada')" class="btn-soft px-3 py-1 rounded-full text-[11px] font-bold text-[#635BFF] shrink-0">
+                  Lihat Unit
+                </button>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-5 my-auto py-2">
+                <div class="relative w-32 h-32 shrink-0 flex items-center justify-center">
+                  <svg viewBox="0 0 104 104" class="w-full h-full">
+                    <circle cx="52" cy="52" r="40" fill="transparent" stroke="#F1EEFA" stroke-width="15" />
+                    ${dist.segments}
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                    <span class="font-display text-lg font-extrabold text-[#1E1B3A] leading-none">${dist.total}</span>
+                    <span class="text-[9px] font-extrabold uppercase tracking-wider text-[#8E8AA6] mt-0.5">UNIT</span>
+                  </div>
+                </div>
+
+                <div class="w-full space-y-2.5">
+                  ${dist.categories.map(cat => `
+                    <div class="flex items-center justify-between text-xs">
+                      <div class="flex items-center gap-2">
+                        <span style="background-color: ${cat.color};" class="w-2.5 h-2.5 rounded-full shrink-0"></span>
+                        <span class="font-bold text-[#1E1B3A]">${escapeHtml(cat.label)}</span>
+                      </div>
+                      <span class="font-extrabold text-[#1E1B3A] tabular-nums">${cat.pct}%</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BARIS 4: RINGKASAN PEMINJAMAN TERKINI -->
+          <div class="bento-card p-5 sm:p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-display text-[15px] font-bold text-[#1E1B3A]">Peminjaman Mobil Dinas Terkini</h3>
+                <p class="text-xs text-[#8E8AA6]">Daftar transaksi terbaru yang terhubung dengan database</p>
+              </div>
+              <button type="button" onclick="navigateTo('riwayat')" class="btn-soft px-3.5 py-1.5 rounded-full text-xs font-bold text-[#635BFF]">
+                Semua Riwayat
+              </button>
+            </div>
+
+            ${recentBookings.length === 0 ? `
+              <div class="p-6 rounded-2xl bg-[#F8F7FC] border border-dashed border-[#DFD8FA] text-center space-y-1">
+                <p class="font-display font-bold text-xs sm:text-sm text-[#1E1B3A]">Belum ada data peminjaman</p>
+                <p class="text-xs text-[#8E8AA6]">Klik tombol <strong>Ajukan Peminjaman</strong> untuk mencatat permohonan pertama.</p>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${recentBookings.map(p => `
+                  <div onclick="navigateTo('riwayat')" class="p-3.5 rounded-2xl bg-[#F8F7FC] border border-[#ECE9F6] hover:border-[#C7BFFE] transition-all cursor-pointer flex items-center justify-between gap-3">
+                    <div class="min-w-0 space-y-0.5">
+                      <div class="flex items-center gap-2">
+                        <span class="font-mono text-[11px] font-extrabold text-[#635BFF]">${escapeHtml(p.ID_Pinjam)}</span>
+                        <span class="font-display font-bold text-xs text-[#1E1B3A] truncate">${escapeHtml(p.Kendaraan_Plat)}</span>
+                      </div>
+                      <p class="text-xs font-semibold text-[#5D5975] truncate">${escapeHtml(p.Nama_Pemohon)} &bull; ${escapeHtml(p.Bagian_Unit)}</p>
+                      <p class="text-[11px] text-[#8E8AA6] truncate">${escapeHtml(p.Tujuan_Dinas)} &bull; ${formatDateTime(p.Tanggal_Mulai)}</p>
+                    </div>
+                    <div class="shrink-0">${renderStatusBadge(p.Status_Pinjam)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    // =======================================================================
+    // 2. ARMADA KENDARAAN VIEW (CARDS ONLY + ADD/EDIT/DELETE)
+    // =======================================================================
+    function renderArmadaView() {
+      const admin = isAdmin();
+      const filtered = store.armada.filter(m => {
+        const matchStatus = armadaStatusFilter === 'Semua' || m.Status === armadaStatusFilter;
+        if (!globalSearchTerm) return matchStatus;
+        const q = globalSearchTerm;
+        const matchQuery =
+          m.Nama_Kendaraan.toLowerCase().includes(q) ||
+          m.Plat_Nomor.toLowerCase().includes(q) ||
+          m.Jenis.toLowerCase().includes(q) ||
+          String(m.Tahun).toLowerCase().includes(q);
+        return matchStatus && matchQuery;
+      });
+
+      return `
+        <div class="space-y-5 animate-bento">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              ${['Semua', 'Tersedia', 'Digunakan'].map(st => `
+                <button type="button" onclick="setArmadaFilter('${st}')"
+                  class="px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                    armadaStatusFilter === st ? 'btn-primary' : 'btn-soft text-[#5D5975]'
+                  }">
+                  ${st}
+                </button>
+              `).join('')}
+            </div>
+
+            ${admin ? `
+              <button type="button" onclick="openVehicleModal()" class="btn-primary px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Tambah Armada</span>
+              </button>
+            ` : ''}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${filtered.map(m => `
+              <div class="bento-card bento-card-hover p-5 flex flex-col justify-between gap-4">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3.5 min-w-0">
+                    <div class="w-12 h-12 rounded-2xl bg-[#EFEAFF] text-[#635BFF] flex items-center justify-center shrink-0">
+                      <i data-lucide="car" class="w-6 h-6"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-lg bg-[#1E1B3A] text-white font-mono text-xs font-bold">${escapeHtml(m.Plat_Nomor)}</span>
+                        <span class="text-xs font-semibold text-[#8E8AA6]">${escapeHtml(m.Jenis)} &bull; ${escapeHtml(m.Tahun)}</span>
+                      </div>
+                      <h3 class="font-display text-sm sm:text-base font-extrabold text-[#1E1B3A] truncate mt-1">${escapeHtml(m.Nama_Kendaraan)}</h3>
+                      <p class="text-xs text-[#5D5975] mt-0.5">Kapasitas: ${escapeHtml(m.Kapasitas)}</p>
+                    </div>
+                  </div>
+                  ${renderVehicleStatusBadge(m.Status)}
+                </div>
+
+                ${admin ? `
+                  <div class="flex flex-wrap items-center justify-end gap-2 pt-2.5 border-t border-[#F2EFFA]">
+                    <button type="button" onclick="openBookingForUnit('${escapeHtml(m.ID_Mobil)}')"
+                      class="btn-primary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1">
+                      <i data-lucide="file-plus-2" class="w-3.5 h-3.5"></i>
+                      <span>Ajukan Pinjam</span>
+                    </button>
+                    <button type="button" onclick="openVehicleModal('${escapeHtml(m.ID_Mobil)}')"
+                      class="btn-soft px-3.5 py-2 rounded-xl text-xs font-bold text-[#1E1B3A] flex items-center gap-1">
+                      <i data-lucide="edit-3" class="w-3.5 h-3.5 text-[#635BFF]"></i>
+                      <span>Edit</span>
+                    </button>
+                    <button type="button" onclick="confirmDeleteArmada('${escapeHtml(m.ID_Mobil)}')"
+                      class="btn-soft px-3.5 py-2 rounded-xl text-xs font-bold text-[#F43F5E] flex items-center gap-1">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                      <span>Hapus</span>
+                    </button>
+                  </div>
+                ` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function setArmadaFilter(st) {
+      armadaStatusFilter = st;
+      renderActiveView();
+    }
+
+    function openBookingForUnit(idMobil) {
+      selectedMobilForBooking = idMobil;
+      navigateTo('ajukan');
+    }
+
+    function openVehicleModal(idMobil = null) {
+      const m = idMobil ? store.armada.find(x => x.ID_Mobil === idMobil) : null;
+      openModal(m ? `Edit Armada (${m.Plat_Nomor})` : 'Tambah Unit Armada', `
+        <form onsubmit="saveVehicleForm(event, '${m ? escapeHtml(m.ID_Mobil) : ''}')" class="space-y-3.5 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold text-[#1E1B3A] mb-1">Nama Kendaraan *</label>
+              <input type="text" id="v-nama" required value="${m ? escapeHtml(m.Nama_Kendaraan) : ''}" placeholder="Toyota Kijang Innova Zenix" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+            </div>
+            <div>
+              <label class="block font-bold text-[#1E1B3A] mb-1">Plat Nomor *</label>
+              <input type="text" id="v-plat" required value="${m ? escapeHtml(m.Plat_Nomor) : ''}" placeholder="DW 1234 C" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block font-bold text-[#1E1B3A] mb-1">Jenis *</label>
+              <select id="v-jenis" class="bento-input w-full px-3 py-2.5 rounded-xl">
+                ${['MPV', 'SUV', 'Pick Up', 'Minibus'].map(j => `
+                  <option value="${j}" ${m?.Jenis === j ? 'selected' : ''}>${j}</option>
+                `).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-[#1E1B3A] mb-1">Kapasitas *</label>
+              <input type="text" id="v-kap" required value="${m ? escapeHtml(m.Kapasitas) : '7 Penumpang'}" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+            </div>
+            <div>
+              <label class="block font-bold text-[#1E1B3A] mb-1">Tahun *</label>
+              <input type="number" id="v-tahun" required value="${m ? escapeHtml(m.Tahun) : '2024'}" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-[#1E1B3A] mb-1">Status Armada *</label>
+            <select id="v-status" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+              <option value="Tersedia" ${m?.Status === 'Tersedia' ? 'selected' : ''}>Tersedia</option>
+              <option value="Digunakan" ${m?.Status === 'Digunakan' ? 'selected' : ''}>Digunakan</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-primary w-full py-3 rounded-xl font-bold mt-2">
+            Simpan Armada
+          </button>
+        </form>
+      `);
+    }
+
+    async function saveVehicleForm(e, existingId) {
+      e.preventDefault();
+      const obj = {
+        ID_Mobil: existingId || ('MBL-' + String(store.armada.length + 1).padStart(2, '0')),
+        Nama_Kendaraan: document.getElementById('v-nama').value.trim(),
+        Plat_Nomor: document.getElementById('v-plat').value.trim().toUpperCase(),
+        Jenis: document.getElementById('v-jenis').value,
+        Kapasitas: document.getElementById('v-kap').value.trim(),
+        Tahun: String(document.getElementById('v-tahun').value.trim() || '2024'),
+        Status: sanitizeArmadaStatus(document.getElementById('v-status').value)
+      };
+
+      closeModal();
+      const idx = store.armada.findIndex(x => x.ID_Mobil === obj.ID_Mobil);
+      if (idx !== -1) store.armada[idx] = obj;
+      else store.armada.push(obj);
+
+      saveState();
+      renderActiveView();
+
+      if (isCloudConnected()) {
+        await syncMutationToGas('saveArmada', {
+          data: {
+            id: existingId || '',
+            nama: obj.Nama_Kendaraan,
+            plat: obj.Plat_Nomor,
+            jenis: obj.Jenis,
+            kapasitas: parseInt(obj.Kapasitas, 10) || 7,
+            tahun: parseInt(obj.Tahun, 10) || 2024,
+            status: obj.Status
+          }
+        });
+      }
+
+      showToast('Data armada berhasil disimpan.', 'success');
+    }
+
+    function confirmDeleteArmada(idMobil) {
+      const m = store.armada.find(x => x.ID_Mobil === idMobil);
+      if (!m) return;
+
+      const activeBooking = store.peminjaman.find(
+        p => p.ID_Mobil === idMobil && (p.Status_Pinjam === 'Pending' || p.Status_Pinjam === 'Disetujui')
+      );
+
+      if (activeBooking) {
+        showToast(
+          `Armada ${m.Plat_Nomor} tidak dapat dihapus karena masih digunakan pada permohonan ${activeBooking.ID_Pinjam} (${activeBooking.Status_Pinjam}).`,
+          'error'
+        );
+        return;
+      }
+
+      openModal(`Hapus Armada (${m.Plat_Nomor})`, `
+        <div class="space-y-4 text-xs">
+          <div class="p-4 rounded-2xl kpi-peach text-[#1E1B3A] space-y-1.5">
+            <p class="font-display font-extrabold text-sm text-[#BE123C]">Konfirmasi Penghapusan Unit Armada</p>
+            <p>Apakah Anda yakin ingin menghapus unit kendaraan dinas ini dari database?</p>
+            <div class="pt-2 border-t border-rose-200/80 space-y-0.5">
+              <p><strong>ID Unit:</strong> ${escapeHtml(m.ID_Mobil)}</p>
+              <p><strong>Kendaraan:</strong> ${escapeHtml(m.Nama_Kendaraan)}</p>
+              <p><strong>Plat Nomor:</strong> ${escapeHtml(m.Plat_Nomor)}</p>
+              <p><strong>Jenis / Tahun:</strong> ${escapeHtml(m.Jenis)} &bull; ${escapeHtml(m.Tahun)}</p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-2.5">
+            <button type="button" onclick="closeModal()" class="btn-soft px-4 py-2.5 rounded-xl font-bold text-[#5D5975]">
+              Batal
+            </button>
+            <button type="button" onclick="executeDeleteArmada('${escapeHtml(m.ID_Mobil)}')"
+              class="px-5 py-2.5 rounded-xl font-bold bg-[#F43F5E] text-white hover:bg-rose-600 transition-colors flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+              <span>Hapus Armada</span>
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    async function executeDeleteArmada(idMobil) {
+      const idx = store.armada.findIndex(x => x.ID_Mobil === idMobil);
+      if (idx === -1) {
+        closeModal();
+        return;
+      }
+
+      const deletedUnit = store.armada[idx];
+      closeModal();
+      store.armada.splice(idx, 1);
+      saveState();
+      renderActiveView();
+
+      if (isCloudConnected()) {
+        await syncMutationToGas('deleteArmada', { id: idMobil });
+      }
+
+      showToast(`Armada ${deletedUnit.Plat_Nomor} berhasil dihapus.`, 'success');
+    }
+
+    // =======================================================================
+    // 3. AJUKAN PINJAM VIEW
+    // =======================================================================
+    function renderAjukanView() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const defStart = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T08:00`;
+      const defEnd = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T17:00`;
+
+      return `
+        <div class="max-w-3xl mx-auto animate-bento">
+          <div class="bento-card p-6 sm:p-8">
+            <div class="flex items-center gap-3.5 pb-5 mb-6 border-b border-[#ECE9F6]">
+              <div class="w-12 h-12 rounded-2xl bg-[#EFEAFF] text-[#635BFF] flex items-center justify-center shrink-0">
+                <i data-lucide="file-plus-2" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h2 class="font-display text-lg font-extrabold text-[#1E1B3A]">Ajukan Peminjaman Mobil Dinas</h2>
+                <p class="text-xs text-[#8E8AA6]">Sistem otomatis mendeteksi bentrok jadwal pada status Pending maupun Disetujui</p>
+              </div>
+            </div>
+
+            <form onsubmit="submitBookingForm(event)" class="space-y-4 text-xs">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block font-bold text-[#1E1B3A] mb-1.5">Nama Pemohon *</label>
+                  <input type="text" id="b-nama" required placeholder="Nama lengkap pegawai pemohon" class="bento-input w-full px-4 py-3 rounded-xl font-medium">
+                </div>
+                <div>
+                  <label class="block font-bold text-[#1E1B3A] mb-1.5">NIP</label>
+                  <input type="text" id="b-nip" placeholder="Nomor Induk Pegawai (opsional)" class="bento-input w-full px-4 py-3 rounded-xl font-medium">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block font-bold text-[#1E1B3A] mb-1.5">Bagian / Unit Kerja *</label>
+                  <input type="text" id="b-bagian" required placeholder="Ketik Bagian / Unit Kerja..." class="bento-input w-full px-4 py-3 rounded-xl font-medium">
+                </div>
+                <div>
+                  <label class="block font-bold text-[#1E1B3A] mb-1.5">Kendaraan *</label>
+                  <select id="b-mobil" required class="bento-input w-full px-4 py-3 rounded-xl font-medium">
+                    <option value="">-- Pilih Kendaraan --</option>
+                    ${store.armada.map(m => `
+                      <option value="${escapeHtml(m.ID_Mobil)}" ${selectedMobilForBooking === m.ID_Mobil ? 'selected' : ''}>
+                        ${escapeHtml(m.Nama_Kendaraan)} (${escapeHtml(m.Plat_Nomor)}) - ${escapeHtml(m.Status)}
+                      </option>
+                    `).join('')}
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block font-bold text-[#1E1B3A] mb-1.5">Tanggal &amp; Jam Mulai *</label>
+                  <input type="datetime-local" id="b-mulai" required value="${defStart}" class="bento-input w-full px-4 py-3 rounded-xl font-medium">
+                </div>
+                <div>
+                  <label class="block font-bold text-[#1E1B3A] mb-1.5">Tanggal &amp; Jam Selesai *</label>
+                  <input type="datetime-local" id="b-selesai" required value="${defEnd}" class="bento-input w-full px-4 py-3 rounded-xl font-medium">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block font-bold text-[#1E1B3A] mb-1.5">Tujuan Dinas *</label>
+                  <input type="text" id="b-tujuan" required placeholder="Lokasi / instansi tujuan perjalanan dinas" class="bento-input w-full px-4 py-3 rounded-xl font-medium">
+                </div>
+                <div>
+                  <label class="block font-bold text-[#1E1B3A] mb-1.5">Pengemudi / Driver *</label>
+                  <input type="text" id="b-driver" required placeholder="Nama pengemudi atau Bawa Sendiri" class="bento-input w-full px-4 py-3 rounded-xl font-medium">
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-bold text-[#1E1B3A] mb-1.5">Keperluan *</label>
+                <textarea id="b-keperluan" rows="3" required placeholder="Uraian tugas kedinasan / nomor SPT..." class="bento-input w-full px-4 py-3 rounded-xl font-medium"></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row justify-end gap-2.5 pt-2">
+                <button type="button" onclick="navigateTo('dashboard')" class="btn-soft px-5 py-3 rounded-xl font-bold text-[#5D5975]">
+                  Batal
+                </button>
+                <button type="submit" class="btn-primary px-6 py-3 rounded-xl font-bold flex items-center justify-center gap-2">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span>Kirim Permohonan</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    async function submitBookingForm(e) {
+      e.preventDefault();
+      const nama = document.getElementById('b-nama').value.trim();
+      const nip = document.getElementById('b-nip').value.trim() || '-';
+      const bagian = document.getElementById('b-bagian').value.trim();
+      const idMobil = document.getElementById('b-mobil').value;
+      const mulai = document.getElementById('b-mulai').value;
+      const selesai = document.getElementById('b-selesai').value;
+      const tujuan = document.getElementById('b-tujuan').value.trim();
+      const driver = document.getElementById('b-driver').value.trim();
+      const keperluan = document.getElementById('b-keperluan').value.trim();
+
+      if (!idMobil) {
+        showToast('Harap pilih kendaraan terlebih dahulu.', 'error');
+        return;
+      }
+
+      if (new Date(selesai) <= new Date(mulai)) {
+        showToast('Tanggal & jam selesai harus lebih akhir dari tanggal & jam mulai.', 'error');
+        return;
+      }
+
+      const startMs = new Date(mulai).getTime();
+      const endMs = new Date(selesai).getTime();
+
+      const conflict = store.peminjaman.find(p => {
+        if (p.ID_Mobil !== idMobil) return false;
+        if (p.Status_Pinjam !== 'Pending' && p.Status_Pinjam !== 'Disetujui') return false;
+        const pStart = new Date(p.Tanggal_Mulai).getTime();
+        const pEnd = new Date(p.Tanggal_Selesai).getTime();
+        return startMs < pEnd && endMs > pStart;
+      });
+
+      if (conflict) {
+        showToast(
+          `Jadwal bentrok dengan permohonan ${conflict.ID_Pinjam} (${conflict.Bagian_Unit}, status ${conflict.Status_Pinjam}).`,
+          'error'
+        );
+        return;
+      }
+
+      const mobil = store.armada.find(m => m.ID_Mobil === idMobil);
+      if (!mobil) return;
+
+      const newId = 'PJM-' + new Date().getFullYear() + String(store.peminjaman.length + 1).padStart(3, '0');
+      const newRecord = {
+        ID_Pinjam: newId,
+        Tanggal_Pengajuan: new Date().toISOString().slice(0, 16),
+        Nama_Pemohon: nama,
+        NIP: nip,
+        Bagian_Unit: bagian,
+        ID_Mobil: idMobil,
+        Kendaraan_Plat: `${mobil.Nama_Kendaraan} (${mobil.Plat_Nomor})`,
+        Tanggal_Mulai: mulai,
+        Tanggal_Selesai: selesai,
+        Tujuan_Dinas: tujuan,
+        Driver: driver,
+        Keperluan: keperluan,
+        Status_Pinjam: 'Pending',
+        Catatan_Admin: '',
+        Level_BBM: '',
+        Kondisi_Kembali: '',
+        Link_Calendar: ''
+      };
+
+      selectedMobilForBooking = '';
+      store.peminjaman.unshift(newRecord);
+      saveState();
+      updateNotificationBadge();
+
+      if (isCloudConnected()) {
+        await syncMutationToGas('savePeminjaman', {
+          data: {
+            id: newId,
+            pemohon: nama,
+            nip,
+            bagian,
+            idMobil,
+            kendaraanPlat: newRecord.Kendaraan_Plat,
+            mulai,
+            selesai,
+            tujuan,
+            keperluan,
+            driver
+          }
+        });
+      }
+
+      showToast('Permohonan peminjaman berhasil dikirim.', 'success');
+      navigateTo('riwayat');
+    }
+
+    // =======================================================================
+    // 4. RIWAYAT & KEMBALI / VERIFIKASI VIEW
+    // =======================================================================
+    function renderRiwayatView() {
+      const kabag = isKabag();
+      const admin = isAdmin();
+
+      const filtered = store.peminjaman.filter(p => {
+        const matchStatus = riwayatStatusFilter === 'Semua' || p.Status_Pinjam === riwayatStatusFilter;
+        if (!globalSearchTerm) return matchStatus;
+        const q = globalSearchTerm;
+        const matchQuery =
+          p.ID_Pinjam.toLowerCase().includes(q) ||
+          p.Kendaraan_Plat.toLowerCase().includes(q) ||
+          p.Nama_Pemohon.toLowerCase().includes(q) ||
+          p.Bagian_Unit.toLowerCase().includes(q) ||
+          p.Tujuan_Dinas.toLowerCase().includes(q);
+        return matchStatus && matchQuery;
+      });
+
+      return `
+        <div class="space-y-5 animate-bento">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              ${['Semua', 'Pending', 'Disetujui', 'Selesai', 'Ditolak'].map(f => `
+                <button type="button" onclick="setRiwayatFilter('${f}')"
+                  class="px-3.5 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                    riwayatStatusFilter === f ? 'btn-primary' : 'btn-soft text-[#5D5975]'
+                  }">
+                  ${f}
+                </button>
+              `).join('')}
+            </div>
+
+            <button type="button" onclick="exportLaporanCSV()" class="btn-soft px-4 py-2 rounded-xl text-xs font-bold text-[#1E1B3A] flex items-center gap-1.5 self-start sm:self-auto">
+              <i data-lucide="download" class="w-3.5 h-3.5 text-[#635BFF]"></i>
+              <span>Ekspor CSV</span>
+            </button>
+          </div>
+
+          <div class="space-y-3.5">
+            ${filtered.length === 0 ? `
+              <div class="bento-card p-10 text-center space-y-1.5">
+                <p class="font-display font-extrabold text-sm text-[#1E1B3A]">Tidak ada data peminjaman</p>
+                <p class="text-xs text-[#8E8AA6]">Belum ada permohonan yang sesuai dengan filter saat ini.</p>
+              </div>
+            ` : filtered.map(p => `
+              <div class="bento-card p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="space-y-1 flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-mono text-xs font-extrabold text-[#635BFF]">${escapeHtml(p.ID_Pinjam)}</span>
+                    ${renderStatusBadge(p.Status_Pinjam)}
+                    ${p.Link_Calendar ? `
+                      <a href="${escapeHtml(p.Link_Calendar)}" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EDF7FF] text-[#1D74C6] text-[11px] font-bold">
+                        <i data-lucide="calendar" class="w-3 h-3"></i>
+                        <span>Google Calendar</span>
+                      </a>
+                    ` : ''}
+                  </div>
+
+                  <h4 class="font-display text-base font-extrabold text-[#1E1B3A]">${escapeHtml(p.Kendaraan_Plat)}</h4>
+                  <p class="text-xs font-bold text-[#3B3552]">${escapeHtml(p.Nama_Pemohon)} (NIP. ${escapeHtml(p.NIP || '-')}) &bull; ${escapeHtml(p.Bagian_Unit)}</p>
+                  <p class="text-xs text-[#5D5975]"><strong>Tujuan:</strong> ${escapeHtml(p.Tujuan_Dinas)} &bull; <strong>Driver:</strong> ${escapeHtml(p.Driver)}</p>
+                  <p class="text-xs text-[#5D5975]"><strong>Jadwal:</strong> ${formatDateTime(p.Tanggal_Mulai)} s/d ${formatDateTime(p.Tanggal_Selesai)}</p>
+                  <p class="text-xs text-[#5D5975]"><strong>Keperluan:</strong> ${escapeHtml(p.Keperluan)}</p>
+
+                  ${p.Catatan_Admin ? `
+                    <p class="text-xs text-[#635BFF] bg-[#EFEAFF] px-3 py-1.5 rounded-xl font-semibold inline-block mt-1">
+                      Catatan Kabag: ${escapeHtml(p.Catatan_Admin)}
+                    </p>
+                  ` : ''}
+
+                  ${p.Status_Pinjam === 'Selesai' ? `
+                    <p class="text-xs text-[#065F46] bg-[#D1FAE5] px-3 py-1.5 rounded-xl font-bold inline-block mt-1">
+                      Dikembalikan &bull; BBM: ${escapeHtml(p.Level_BBM || '-')} &bull; Kondisi: ${escapeHtml(p.Kondisi_Kembali || '-')}
+                    </p>
+                  ` : ''}
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                  ${(p.Status_Pinjam === 'Disetujui' || p.Status_Pinjam === 'Selesai') ? `
+                    <button type="button" onclick="openBASTModal('${escapeHtml(p.ID_Pinjam)}')" class="btn-soft px-3.5 py-2 rounded-xl text-xs font-bold text-[#1E1B3A] flex items-center gap-1.5">
+                      <i data-lucide="printer" class="w-3.5 h-3.5 text-[#635BFF]"></i>
+                      <span>e-BAST</span>
+                    </button>
+                  ` : ''}
+
+                  ${kabag && p.Status_Pinjam === 'Pending' ? `
+                    <button type="button" onclick="openKabagDecisionModal('${escapeHtml(p.ID_Pinjam)}', 'Disetujui')"
+                      class="btn-primary px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                      <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                      <span>Setujui</span>
+                    </button>
+                    <button type="button" onclick="openKabagDecisionModal('${escapeHtml(p.ID_Pinjam)}', 'Ditolak')"
+                      class="btn-soft px-4 py-2 rounded-xl text-xs font-bold text-[#F43F5E] flex items-center gap-1.5">
+                      <i data-lucide="x-circle" class="w-3.5 h-3.5"></i>
+                      <span>Tolak</span>
+                    </button>
+                  ` : ''}
+
+                  ${admin && p.Status_Pinjam === 'Disetujui' ? `
+                    <button type="button" onclick="openReturnModal('${escapeHtml(p.ID_Pinjam)}')"
+                      class="btn-primary px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                      <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                      <span>Pengembalian</span>
+                    </button>
+                  ` : ''}
+
+                  ${admin ? `
+                    <button type="button" onclick="openEditBookingModal('${escapeHtml(p.ID_Pinjam)}')"
+                      class="btn-soft px-3.5 py-2 rounded-xl text-xs font-bold text-[#1E1B3A] flex items-center gap-1.5">
+                      <i data-lucide="edit-3" class="w-3.5 h-3.5 text-[#635BFF]"></i>
+                      <span>Edit</span>
+                    </button>
+                    <button type="button" onclick="confirmDeleteBooking('${escapeHtml(p.ID_Pinjam)}')"
+                      class="btn-soft px-3.5 py-2 rounded-xl text-xs font-bold text-[#F43F5E] flex items-center gap-1.5">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                      <span>Hapus</span>
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function setRiwayatFilter(st) {
+      riwayatStatusFilter = st;
+      renderActiveView();
+    }
+
+    function openKabagDecisionModal(idPinjam, decision) {
+      const p = store.peminjaman.find(x => x.ID_Pinjam === idPinjam);
+      if (!p) return;
+      const approve = decision === 'Disetujui';
+
+      openModal(`${approve ? 'Setujui' : 'Tolak'} Permohonan ${p.ID_Pinjam}`, `
+        <form onsubmit="submitKabagDecision(event, '${escapeHtml(p.ID_Pinjam)}', '${decision}')" class="space-y-4 text-xs">
+          <div class="p-3.5 rounded-2xl bg-[#F8F7FC] border border-[#ECE9F6] space-y-1">
+            <p class="font-display font-extrabold text-sm text-[#1E1B3A]">${escapeHtml(p.Kendaraan_Plat)}</p>
+            <p class="font-bold text-[#3B3552]">${escapeHtml(p.Nama_Pemohon)} &bull; ${escapeHtml(p.Bagian_Unit)}</p>
+            <p class="text-[#5D5975]">Tujuan: ${escapeHtml(p.Tujuan_Dinas)}</p>
+            <p class="text-[#5D5975]">Jadwal: ${formatDateTime(p.Tanggal_Mulai)} s/d ${formatDateTime(p.Tanggal_Selesai)}</p>
+          </div>
+
+          <div>
+            <label class="block font-bold text-[#1E1B3A] mb-1.5">Catatan Kabag Umum dan Protokol</label>
+            <textarea id="k-catatan" rows="3" class="bento-input w-full px-3.5 py-2.5 rounded-xl">${approve ? 'Disetujui untuk pelaksanaan tugas kedinasan.' : 'Mohon maaf, permohonan belum dapat disetujui.'}</textarea>
+          </div>
+
+          <button type="submit" class="${approve ? 'btn-primary' : 'bg-[#F43F5E] text-white'} w-full py-3 rounded-xl font-bold cursor-pointer">
+            Konfirmasi ${decision}
+          </button>
+        </form>
+      `);
+    }
+
+    async function submitKabagDecision(e, idPinjam, decision) {
+      e.preventDefault();
+      const catatan = document.getElementById('k-catatan').value.trim();
+      closeModal();
+
+      const idx = store.peminjaman.findIndex(x => x.ID_Pinjam === idPinjam);
+      if (idx !== -1) {
+        store.peminjaman[idx].Status_Pinjam = decision;
+        store.peminjaman[idx].Catatan_Admin = catatan;
+        if (decision === 'Disetujui') {
+          store.peminjaman[idx].Link_Calendar = buildGoogleCalendarUrl(store.peminjaman[idx]);
+          const mIdx = store.armada.findIndex(m => m.ID_Mobil === store.peminjaman[idx].ID_Mobil);
+          if (mIdx !== -1) store.armada[mIdx].Status = 'Digunakan';
+        } else {
+          store.peminjaman[idx].Link_Calendar = '';
+          releaseVehicleIfUnused(store.peminjaman[idx].ID_Mobil, idPinjam);
+        }
+      }
+
+      saveState();
+      updateNotificationBadge();
+      renderActiveView();
+
+      if (isCloudConnected()) {
+        await syncMutationToGas('verifikasiPeminjaman', { id: idPinjam, keputusan: decision, catatan });
+      }
+
+      showToast(`Permohonan ${idPinjam} berstatus ${decision}.`, 'success');
+    }
+
+    function openReturnModal(idPinjam) {
+      const p = store.peminjaman.find(x => x.ID_Pinjam === idPinjam);
+      if (!p) return;
+
+      openModal(`Pengembalian Kendaraan (${p.ID_Pinjam})`, `
+        <form onsubmit="submitReturnBooking(event, '${escapeHtml(p.ID_Pinjam)}')" class="space-y-4 text-xs">
+          <div class="p-3.5 rounded-2xl bg-[#F8F7FC] border border-[#ECE9F6]">
+            <p class="font-display font-extrabold text-sm text-[#1E1B3A]">${escapeHtml(p.Kendaraan_Plat)}</p>
+            <p class="text-[#5D5975]">Pemohon: ${escapeHtml(p.Nama_Pemohon)} &bull; ${escapeHtml(p.Bagian_Unit)}</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold text-[#1E1B3A] mb-1.5">Level BBM *</label>
+              <select id="r-bbm" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+                <option value="Full (4/4)">Full (4/4)</option>
+                <option value="3/4 Tangki" selected>3/4 Tangki</option>
+                <option value="1/2 Tangki">1/2 Tangki</option>
+                <option value="1/4 Tangki">1/4 Tangki</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-[#1E1B3A] mb-1.5">Kondisi Kembali *</label>
+              <select id="r-kondisi" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+                <option value="Baik & Bersih">Baik &amp; Bersih</option>
+                <option value="Baik">Baik</option>
+                <option value="Perlu Perhatian">Perlu Perhatian</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary w-full py-3 rounded-xl font-bold">
+            Simpan Pengembalian (Status Selesai)
+          </button>
+        </form>
+      `);
+    }
+
+    async function submitReturnBooking(e, idPinjam) {
+      e.preventDefault();
+      const bbm = document.getElementById('r-bbm').value;
+      const kondisi = document.getElementById('r-kondisi').value;
+      closeModal();
+
+      const idx = store.peminjaman.findIndex(x => x.ID_Pinjam === idPinjam);
+      if (idx !== -1) {
+        store.peminjaman[idx].Status_Pinjam = 'Selesai';
+        store.peminjaman[idx].Level_BBM = bbm;
+        store.peminjaman[idx].Kondisi_Kembali = kondisi;
+        releaseVehicleIfUnused(store.peminjaman[idx].ID_Mobil, idPinjam);
+      }
+
+      saveState();
+      updateNotificationBadge();
+      renderActiveView();
+
+      if (isCloudConnected()) {
+        await syncMutationToGas('selesaikanPeminjaman', { id: idPinjam, bbm, kondisi });
+      }
+
+      showToast('Pengembalian dicatat. Status Selesai & kendaraan Tersedia.', 'success');
+    }
+
+    // =======================================================================
+    // 5. EDIT DATA VIEW (WITH ADMINISTRATIVE ICONS ON PROFILES)
+    // =======================================================================
+    function setEditSubTab(sub) {
+      editSubTab = sub;
+      renderActiveView();
+    }
+
+    function renderEditDataView() {
+      const adminAcc = store.users.find(u => u.Role === 'Admin') || DEFAULT_USERS[0];
+      const kabagAcc = store.users.find(u => u.Role === 'Kabag') || DEFAULT_USERS[1];
+
+      return `
+        <div class="space-y-5 animate-bento">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="setEditSubTab('peminjaman')"
+              class="px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                editSubTab === 'peminjaman' ? 'btn-primary' : 'btn-soft text-[#5D5975]'
+              }">
+              Edit Peminjaman (${store.peminjaman.length})
+            </button>
+            <button type="button" onclick="setEditSubTab('profil')"
+              class="px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                editSubTab === 'profil' ? 'btn-primary' : 'btn-soft text-[#5D5975]'
+              }">
+              Edit Profil Admin &amp; Kabag
+            </button>
+            <button type="button" onclick="setEditSubTab('armada')"
+              class="px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                editSubTab === 'armada' ? 'btn-primary' : 'btn-soft text-[#5D5975]'
+              }">
+              Edit Armada (${store.armada.length})
+            </button>
+          </div>
+
+          ${editSubTab === 'peminjaman' ? `
+            <div class="bento-card p-5 sm:p-6 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#ECE9F6]">
+                <div>
+                  <h3 class="font-display text-base font-extrabold text-[#1E1B3A]">Edit &amp; Hapus Data Peminjaman</h3>
+                  <p class="text-xs text-[#8E8AA6]">Ubah rincian permohonan atau hapus data peminjaman</p>
+                </div>
+                <button type="button" onclick="navigateTo('ajukan')" class="btn-primary px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 self-start sm:self-auto">
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                  <span>Ajukan Pinjam</span>
+                </button>
+              </div>
+
+              ${store.peminjaman.length === 0 ? `
+                <p class="text-xs text-center py-6 text-[#8E8AA6] font-semibold">Belum ada data peminjaman untuk diedit atau dihapus.</p>
+              ` : `
+                <div class="space-y-3">
+                  ${store.peminjaman.map(p => `
+                    <div class="p-4 rounded-2xl bg-[#F8F7FC] border border-[#ECE9F6] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div class="space-y-0.5 min-w-0">
+                        <div class="flex items-center gap-2">
+                          <span class="font-mono text-xs font-extrabold text-[#635BFF]">${escapeHtml(p.ID_Pinjam)}</span>
+                          ${renderStatusBadge(p.Status_Pinjam)}
+                        </div>
+                        <p class="font-display font-extrabold text-sm text-[#1E1B3A] truncate">${escapeHtml(p.Kendaraan_Plat)}</p>
+                        <p class="text-xs font-semibold text-[#5D5975]">${escapeHtml(p.Nama_Pemohon)} &bull; ${escapeHtml(p.Bagian_Unit)}</p>
+                        <p class="text-[11px] text-[#8E8AA6]">${formatDateTime(p.Tanggal_Mulai)} s/d ${formatDateTime(p.Tanggal_Selesai)} &bull; ${escapeHtml(p.Tujuan_Dinas)}</p>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="openEditBookingModal('${escapeHtml(p.ID_Pinjam)}')" class="btn-primary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1">
+                          <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                          <span>Edit</span>
+                        </button>
+                        <button type="button" onclick="confirmDeleteBooking('${escapeHtml(p.ID_Pinjam)}')" class="btn-soft px-3.5 py-2 rounded-xl text-xs font-bold text-[#F43F5E] flex items-center gap-1">
+                          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                          <span>Hapus</span>
+                        </button>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+          ` : ''}
+
+          ${editSubTab === 'profil' ? `
+            <div class="bento-card p-5 sm:p-6">
+              <div class="pb-4 mb-4 border-b border-[#ECE9F6]">
+                <h3 class="font-display text-base font-extrabold text-[#1E1B3A]">Edit Profil Admin &amp; Kepala Bagian Umum dan Protokol</h3>
+                <p class="text-xs text-[#8E8AA6]">Perbarui Nama Lengkap, NIP, Jabatan, dan Password akun resmi</p>
+              </div>
+
+              <form onsubmit="saveProfilesForm(event)" class="space-y-4 text-xs">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="p-4 rounded-2xl bg-[#F8F7FC] border border-[#ECE9F6] space-y-3">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-8 h-8 rounded-xl bg-[#EFEAFF] text-[#635BFF] flex items-center justify-center shrink-0">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                      </span>
+                      <div>
+                        <p class="font-display font-extrabold text-sm text-[#635BFF]">Akun Admin Pengelola</p>
+                        <p class="text-[11px] text-[#8E8AA6]">Username: <span class="font-mono font-bold text-[#1E1B3A]">admin</span></p>
+                      </div>
+                    </div>
+                    <div>
+                      <label class="block font-bold text-[#1E1B3A] mb-1">Nama Lengkap *</label>
+                      <input type="text" id="pr-adm-nama" required value="${escapeHtml(adminAcc.Nama_Lengkap)}" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+                    </div>
+                    <div>
+                      <label class="block font-bold text-[#1E1B3A] mb-1">NIP *</label>
+                      <input type="text" id="pr-adm-nip" required value="${escapeHtml(adminAcc.NIP || '')}" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+                    </div>
+                    <div>
+                      <label class="block font-bold text-[#1E1B3A] mb-1">Jabatan *</label>
+                      <input type="text" id="pr-adm-jab" required value="${escapeHtml(adminAcc.Jabatan || '')}" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+                    </div>
+                    <div>
+                      <label class="block font-bold text-[#1E1B3A] mb-1">Password *</label>
+                      <input type="text" id="pr-adm-pass" required value="${escapeHtml(adminAcc.Password || 'edudigital')}" class="bento-input w-full px-3.5 py-2.5 rounded-xl font-mono">
+                    </div>
+                  </div>
+
+                  <div class="p-4 rounded-2xl bg-[#F8F7FC] border border-[#ECE9F6] space-y-3">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-8 h-8 rounded-xl bg-[#DCF0FF] text-[#2B8AE2] flex items-center justify-center shrink-0">
+                        <i data-lucide="crown" class="w-4 h-4"></i>
+                      </span>
+                      <div>
+                        <p class="font-display font-extrabold text-sm text-[#2B8AE2]">Akun Kepala Bagian Umum &amp; Protokol</p>
+                        <p class="text-[11px] text-[#8E8AA6]">Username: <span class="font-mono font-bold text-[#1E1B3A]">kabag</span></p>
+                      </div>
+                    </div>
+                    <div>
+                      <label class="block font-bold text-[#1E1B3A] mb-1">Nama Lengkap *</label>
+                      <input type="text" id="pr-kbg-nama" required value="${escapeHtml(kabagAcc.Nama_Lengkap)}" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+                    </div>
+                    <div>
+                      <label class="block font-bold text-[#1E1B3A] mb-1">NIP *</label>
+                      <input type="text" id="pr-kbg-nip" required value="${escapeHtml(kabagAcc.NIP || '')}" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+                    </div>
+                    <div>
+                      <label class="block font-bold text-[#1E1B3A] mb-1">Jabatan *</label>
+                      <input type="text" id="pr-kbg-jab" required value="${escapeHtml(kabagAcc.Jabatan || '')}" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+                    </div>
+                    <div>
+                      <label class="block font-bold text-[#1E1B3A] mb-1">Password *</label>
+                      <input type="text" id="pr-kbg-pass" required value="${escapeHtml(kabagAcc.Password || 'edudigital')}" class="bento-input w-full px-3.5 py-2.5 rounded-xl font-mono">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex justify-end">
+                  <button type="submit" class="btn-primary px-6 py-3 rounded-xl font-bold flex items-center gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    <span>Simpan Profil</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          ` : ''}
+
+          ${editSubTab === 'armada' ? `
+            <div class="bento-card p-5 sm:p-6 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#ECE9F6]">
+                <div>
+                  <h3 class="font-display text-base font-extrabold text-[#1E1B3A]">Edit &amp; Hapus Data Armada</h3>
+                  <p class="text-xs text-[#8E8AA6]">Ubah, tambah, atau hapus unit kendaraan dinas</p>
+                </div>
+                <button type="button" onclick="openVehicleModal()" class="btn-primary px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 self-start sm:self-auto">
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                  <span>Tambah Armada</span>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${store.armada.map(m => `
+                  <div class="p-4 rounded-2xl bg-[#F8F7FC] border border-[#ECE9F6] flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded-md bg-[#1E1B3A] text-white font-mono text-[10px] font-bold">${escapeHtml(m.Plat_Nomor)}</span>
+                        ${renderVehicleStatusBadge(m.Status)}
+                      </div>
+                      <p class="font-display font-extrabold text-xs sm:text-sm text-[#1E1B3A] truncate mt-1">${escapeHtml(m.Nama_Kendaraan)}</p>
+                      <p class="text-[11px] text-[#8E8AA6]">${escapeHtml(m.Jenis)} &bull; ${escapeHtml(m.Kapasitas)} &bull; ${escapeHtml(m.Tahun)}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" onclick="openVehicleModal('${escapeHtml(m.ID_Mobil)}')" class="btn-soft px-3 py-2 rounded-xl text-xs font-bold text-[#635BFF]">
+                        Edit
+                      </button>
+                      <button type="button" onclick="confirmDeleteArmada('${escapeHtml(m.ID_Mobil)}')" class="btn-soft px-3 py-2 rounded-xl text-xs font-bold text-[#F43F5E]">
+                        Hapus
+                      </button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function openEditBookingModal(idPinjam) {
+      const p = store.peminjaman.find(x => x.ID_Pinjam === idPinjam);
+      if (!p) return;
+
+      openModal(`Edit Permohonan ${p.ID_Pinjam}`, `
+        <form onsubmit="saveEditBookingForm(event, '${escapeHtml(p.ID_Pinjam)}')" class="space-y-3.5 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold text-[#1E1B3A] mb-1">Nama Pemohon *</label>
+              <input type="text" id="eb-nama" required value="${escapeHtml(p.Nama_Pemohon)}" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+            </div>
+            <div>
+              <label class="block font-bold text-[#1E1B3A] mb-1">NIP</label>
+              <input type="text" id="eb-nip" value="${p.NIP && p.NIP !== '-' ? escapeHtml(p.NIP) : ''}" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold text-[#1E1B3A] mb-1">Bagian / Unit Kerja *</label>
+              <input type="text" id="eb-bagian" required value="${escapeHtml(p.Bagian_Unit)}" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+            </div>
+            <div>
+              <label class="block font-bold text-[#1E1B3A] mb-1">Kendaraan *</label>
+              <select id="eb-mobil" required class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+                ${store.armada.map(m => `
+                  <option value="${escapeHtml(m.ID_Mobil)}" ${p.ID_Mobil === m.ID_Mobil ? 'selected' : ''}>
+                    ${escapeHtml(m.Nama_Kendaraan)} (${escapeHtml(m.Plat_Nomor)})
+                  </option>
+                `).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold text-[#1E1B3A] mb-1">Tanggal &amp; Jam Mulai *</label>
+              <input type="datetime-local" id="eb-mulai" required value="${escapeHtml(p.Tanggal_Mulai)}" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+            </div>
+            <div>
+              <label class="block font-bold text-[#1E1B3A] mb-1">Tanggal &amp; Jam Selesai *</label>
+              <input type="datetime-local" id="eb-selesai" required value="${escapeHtml(p.Tanggal_Selesai)}" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold text-[#1E1B3A] mb-1">Tujuan Dinas *</label>
+              <input type="text" id="eb-tujuan" required value="${escapeHtml(p.Tujuan_Dinas)}" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+            </div>
+            <div>
+              <label class="block font-bold text-[#1E1B3A] mb-1">Pengemudi / Driver *</label>
+              <input type="text" id="eb-driver" required value="${escapeHtml(p.Driver)}" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-[#1E1B3A] mb-1">Keperluan *</label>
+            <textarea id="eb-keperluan" rows="2" required class="bento-input w-full px-3.5 py-2.5 rounded-xl">${escapeHtml(p.Keperluan)}</textarea>
+          </div>
+
+          <button type="submit" class="btn-primary w-full py-3 rounded-xl font-bold mt-1">
+            Simpan Perubahan
+          </button>
+        </form>
+      `);
+    }
+
+    async function saveEditBookingForm(e, idPinjam) {
+      e.preventDefault();
+      const nama = document.getElementById('eb-nama').value.trim();
+      const nip = document.getElementById('eb-nip').value.trim() || '-';
+      const bagian = document.getElementById('eb-bagian').value.trim();
+      const idMobil = document.getElementById('eb-mobil').value;
+      const mulai = document.getElementById('eb-mulai').value;
+      const selesai = document.getElementById('eb-selesai').value;
+      const tujuan = document.getElementById('eb-tujuan').value.trim();
+      const driver = document.getElementById('eb-driver').value.trim();
+      const keperluan = document.getElementById('eb-keperluan').value.trim();
+
+      if (new Date(selesai) <= new Date(mulai)) {
+        showToast('Tanggal & jam selesai harus lebih akhir dari tanggal & jam mulai.', 'error');
+        return;
+      }
+
+      const startMs = new Date(mulai).getTime();
+      const endMs = new Date(selesai).getTime();
+      const conflict = store.peminjaman.find(p => {
+        if (p.ID_Pinjam === idPinjam || p.ID_Mobil !== idMobil) return false;
+        if (p.Status_Pinjam !== 'Pending' && p.Status_Pinjam !== 'Disetujui') return false;
+        const pStart = new Date(p.Tanggal_Mulai).getTime();
+        const pEnd = new Date(p.Tanggal_Selesai).getTime();
+        return startMs < pEnd && endMs > pStart;
+      });
+
+      if (conflict) {
+        showToast(`Bentrok jadwal dengan ${conflict.ID_Pinjam} (${conflict.Bagian_Unit}).`, 'error');
+        return;
+      }
+
+      const idx = store.peminjaman.findIndex(x => x.ID_Pinjam === idPinjam);
+      if (idx === -1) return;
+
+      const oldMobil = store.peminjaman[idx].ID_Mobil;
+      const mobil = store.armada.find(m => m.ID_Mobil === idMobil);
+      const kendaraanPlat = mobil ? `${mobil.Nama_Kendaraan} (${mobil.Plat_Nomor})` : store.peminjaman[idx].Kendaraan_Plat;
+
+      closeModal();
+      store.peminjaman[idx] = {
+        ...store.peminjaman[idx],
+        Nama_Pemohon: nama,
+        NIP: nip,
+        Bagian_Unit: bagian,
+        ID_Mobil: idMobil,
+        Kendaraan_Plat: kendaraanPlat,
+        Tanggal_Mulai: mulai,
+        Tanggal_Selesai: selesai,
+        Tujuan_Dinas: tujuan,
+        Driver: driver,
+        Keperluan: keperluan
+      };
+
+      if (oldMobil && oldMobil !== idMobil) {
+        releaseVehicleIfUnused(oldMobil, idPinjam);
+      }
+      if (store.peminjaman[idx].Status_Pinjam === 'Disetujui') {
+        const mIdx = store.armada.findIndex(m => m.ID_Mobil === idMobil);
+        if (mIdx !== -1) store.armada[mIdx].Status = 'Digunakan';
+      }
+
+      saveState();
+      renderActiveView();
+
+      if (isCloudConnected()) {
+        await syncMutationToGas('updatePeminjaman', {
+          data: { id: idPinjam, pemohon: nama, nip, bagian, idMobil, kendaraanPlat, mulai, selesai, tujuan, keperluan, driver }
+        });
+      }
+
+      showToast('Data peminjaman berhasil diperbarui.', 'success');
+    }
+
+    async function saveProfilesForm(e) {
+      e.preventDefault();
+      const admNama = document.getElementById('pr-adm-nama').value.trim();
+      const admNip = document.getElementById('pr-adm-nip').value.trim();
+      const admJab = document.getElementById('pr-adm-jab').value.trim();
+      const admPass = document.getElementById('pr-adm-pass').value.trim() || 'edudigital';
+
+      const kbgNama = document.getElementById('pr-kbg-nama').value.trim();
+      const kbgNip = document.getElementById('pr-kbg-nip').value.trim();
+      const kbgJab = document.getElementById('pr-kbg-jab').value.trim();
+      const kbgPass = document.getElementById('pr-kbg-pass').value.trim() || 'edudigital';
+
+      store.users.forEach(u => {
+        if (u.Role === 'Admin') {
+          u.Nama_Lengkap = admNama;
+          u.NIP = admNip;
+          u.Jabatan = admJab;
+          u.Password = admPass;
+        } else if (u.Role === 'Kabag') {
+          u.Nama_Lengkap = kbgNama;
+          u.NIP = kbgNip;
+          u.Jabatan = kbgJab;
+          u.Password = kbgPass;
+        }
+      });
+
+      store.formatSurat.jabatanTtd2 = kbgJab;
+      store.formatSurat.namaPejabat = kbgNama;
+      store.formatSurat.nipPejabat = kbgNip;
+
+      if (currentUser) {
+        const cur = store.users.find(u => u.Role === currentUser.Role);
+        if (cur) {
+          currentUser.Nama_Lengkap = cur.Nama_Lengkap;
+          currentUser.NIP = cur.NIP;
+          currentUser.Jabatan = cur.Jabatan;
+          updateProfileDisplay(currentUser);
+        }
+      }
+
+      saveState();
+      renderActiveView();
+
+      if (isCloudConnected()) {
+        await syncMutationToGas('updateUsers', {
+          users: store.users.map(u => ({
+            username: u.Username,
+            password: u.Password,
+            nama: u.Nama_Lengkap,
+            nip: u.NIP,
+            jabatan: u.Jabatan,
+            role: u.Role
+          }))
+        });
+      }
+
+      showToast('Profil Admin & Kepala Bagian berhasil disimpan.', 'success');
+    }
+
+    // =======================================================================
+    // 6. JADWAL KALENDER VIEW
+    // =======================================================================
+    function buildGoogleCalendarUrl(p) {
+      const sDate = new Date(p.Tanggal_Mulai);
+      const eDate = new Date(p.Tanggal_Selesai);
+      const toCalStamp = d => {
+        if (isNaN(d.getTime())) return '';
+        return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+      };
+      const startIso = toCalStamp(sDate);
+      const endIso = toCalStamp(eDate);
+      const title = `[Mobil Dinas] ${p.Kendaraan_Plat} - ${p.Bagian_Unit}`;
+      const details = `ID: ${p.ID_Pinjam}\nPemohon: ${p.Nama_Pemohon}\nKeperluan: ${p.Keperluan}`;
+      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${startIso}/${endIso}&location=${encodeURIComponent(p.Tujuan_Dinas)}&details=${encodeURIComponent(details)}`;
+    }
+
+    function renderKalenderView() {
+      const monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      const dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const scheduled = store.peminjaman.filter(p => p.Status_Pinjam === 'Disetujui' || p.Status_Pinjam === 'Selesai');
+
+      let cells = '';
+      for (let i = 0; i < firstDay; i++) {
+        cells += `<div class="min-h-[76px] rounded-2xl bg-[#F8F7FC] p-1.5"></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dayStr = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const matches = scheduled.filter(ev => {
+          const s = (ev.Tanggal_Mulai || '').slice(0, 10);
+          const e = (ev.Tanggal_Selesai || '').slice(0, 10);
+          return s && e && dayStr >= s && dayStr <= e;
+        });
+
+        cells += `
+          <div class="min-h-[76px] rounded-2xl bg-white border border-[#ECE9F6] p-1.5 flex flex-col gap-1">
+            <span class="text-xs font-extrabold text-[#1E1B3A] px-1">${d}</span>
+            ${matches.map(ev => `
+              <div title="${escapeHtml(ev.Kendaraan_Plat)} - ${escapeHtml(ev.Bagian_Unit)}"
+                class="px-1.5 py-0.5 rounded-lg text-[10px] font-bold truncate ${
+                  ev.Status_Pinjam === 'Disetujui' ? 'bg-[#EFEAFF] text-[#635BFF]' : 'bg-[#D1FAE5] text-[#065F46]'
+                }">
+                ${escapeHtml(ev.Bagian_Unit)}
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-5 animate-bento">
+          <div class="bento-card p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="shiftMonth(-1)" class="btn-soft w-9 h-9 rounded-full flex items-center justify-center">
+                  <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <h3 class="font-display text-base sm:text-lg font-extrabold text-[#1E1B3A] min-w-[150px] text-center">
+                  ${monthNames[calMonth]} ${calYear}
+                </h3>
+                <button type="button" onclick="shiftMonth(1)" class="btn-soft w-9 h-9 rounded-full flex items-center justify-center">
+                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <a href="https://calendar.google.com/calendar/r" target="_blank" rel="noopener noreferrer"
+                class="btn-primary px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2">
+                <i data-lucide="calendar" class="w-4 h-4"></i>
+                <span>Buka Google Calendar</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-7 gap-1.5 mb-1.5">
+              ${dayNames.map(dn => `<div class="text-center text-[11px] font-bold text-[#8E8AA6] py-1">${dn}</div>`).join('')}
+            </div>
+
+            <div class="grid grid-cols-7 gap-1.5">${cells}</div>
+          </div>
+
+          <div class="bento-card p-5 sm:p-6 space-y-3">
+            <h3 class="font-display text-base font-extrabold text-[#1E1B3A]">Daftar Jadwal Terjadwal (${scheduled.length})</h3>
+            ${scheduled.length === 0 ? `
+              <p class="text-xs text-center py-4 text-[#8E8AA6] font-semibold">Belum ada jadwal peminjaman yang disetujui.</p>
+            ` : `
+              <div class="space-y-2.5">
+                ${scheduled.map(ev => {
+                  const gcalHref = ev.Link_Calendar || buildGoogleCalendarUrl(ev);
+                  return `
+                    <div class="p-3.5 rounded-2xl bg-[#F8F7FC] border border-[#ECE9F6] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+                      <div class="space-y-0.5">
+                        <p class="font-display font-extrabold text-[#1E1B3A]">${escapeHtml(ev.Kendaraan_Plat)} &bull; ${escapeHtml(ev.Bagian_Unit)}</p>
+                        <p class="text-[#5D5975]">${formatDateTime(ev.Tanggal_Mulai)} s/d ${formatDateTime(ev.Tanggal_Selesai)} &bull; ${escapeHtml(ev.Tujuan_Dinas)}</p>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        ${renderStatusBadge(ev.Status_Pinjam)}
+                        <a href="${escapeHtml(gcalHref)}" target="_blank" rel="noopener noreferrer"
+                          class="btn-soft px-3 py-1.5 rounded-xl text-[11px] font-bold text-[#635BFF] flex items-center gap-1">
+                          <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                          <span>Tambah ke GCal</span>
+                        </a>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function shiftMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderActiveView();
+    }
+
+    // =======================================================================
+    // 7. LAPORAN VIEW
+    // =======================================================================
+    function getFilteredReportRows() {
+      return store.peminjaman.filter(p => {
+        const tgl = (p.Tanggal_Mulai || '').slice(0, 10);
+        if (laporanFilter.startDate && tgl < laporanFilter.startDate) return false;
+        if (laporanFilter.endDate && tgl > laporanFilter.endDate) return false;
+        if (laporanFilter.status !== 'Semua' && p.Status_Pinjam !== laporanFilter.status) return false;
+        if (laporanFilter.idMobil !== 'Semua' && p.ID_Mobil !== laporanFilter.idMobil) return false;
+        if (globalSearchTerm) {
+          const q = globalSearchTerm;
+          const match =
+            p.ID_Pinjam.toLowerCase().includes(q) ||
+            p.Kendaraan_Plat.toLowerCase().includes(q) ||
+            p.Nama_Pemohon.toLowerCase().includes(q) ||
+            p.Bagian_Unit.toLowerCase().includes(q) ||
+            p.Tujuan_Dinas.toLowerCase().includes(q);
+          if (!match) return false;
+        }
+        return true;
+      });
+    }
+
+    function setReportFilter(key, val) {
+      laporanFilter[key] = val;
+      renderActiveView();
+    }
+
+    function resetReportFilter() {
+      laporanFilter = { startDate: '', endDate: '', status: 'Semua', idMobil: 'Semua' };
+      renderActiveView();
+    }
+
+    function renderLaporanView() {
+      const rows = getFilteredReportRows();
+      const fmt = store.formatSurat;
+      const todayLabel = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+      const periodeLabel = (laporanFilter.startDate || laporanFilter.endDate)
+        ? `${laporanFilter.startDate ? formatShortDate(laporanFilter.startDate) : 'Awal'} s/d ${laporanFilter.endDate ? formatShortDate(laporanFilter.endDate) : 'Sekarang'}`
+        : 'Semua Periode';
+
+      const countPending = rows.filter(r => r.Status_Pinjam === 'Pending').length;
+      const countApproved = rows.filter(r => r.Status_Pinjam === 'Disetujui').length;
+      const countDone = rows.filter(r => r.Status_Pinjam === 'Selesai').length;
+
+      return `
+        <div class="space-y-5 animate-bento">
+          <div class="bento-card p-5 no-print space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div>
+                <label class="block font-bold text-[#1E1B3A] mb-1">Dari Tanggal</label>
+                <input type="date" value="${escapeHtml(laporanFilter.startDate)}" onchange="setReportFilter('startDate', this.value)"
+                  class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+              </div>
+              <div>
+                <label class="block font-bold text-[#1E1B3A] mb-1">Sampai Tanggal</label>
+                <input type="date" value="${escapeHtml(laporanFilter.endDate)}" onchange="setReportFilter('endDate', this.value)"
+                  class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+              </div>
+              <div>
+                <label class="block font-bold text-[#1E1B3A] mb-1">Status</label>
+                <select onchange="setReportFilter('status', this.value)" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+                  ${['Semua', 'Pending', 'Disetujui', 'Selesai', 'Ditolak'].map(s => `
+                    <option value="${s}" ${laporanFilter.status === s ? 'selected' : ''}>${s}</option>
+                  `).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block font-bold text-[#1E1B3A] mb-1">Kendaraan</label>
+                <select onchange="setReportFilter('idMobil', this.value)" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+                  <option value="Semua" ${laporanFilter.idMobil === 'Semua' ? 'selected' : ''}>Semua Kendaraan</option>
+                  ${store.armada.map(m => `
+                    <option value="${escapeHtml(m.ID_Mobil)}" ${laporanFilter.idMobil === m.ID_Mobil ? 'selected' : ''}>${escapeHtml(m.Plat_Nomor)} - ${escapeHtml(m.Nama_Kendaraan)}</option>
+                  `).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-2">
+              <button type="button" onclick="resetReportFilter()" class="btn-soft px-3.5 py-2 rounded-xl text-xs font-bold text-[#5D5975]">
+                Reset Filter
+              </button>
+              <button type="button" onclick="exportLaporanCSV()" class="btn-soft px-4 py-2 rounded-xl text-xs font-bold text-[#1E1B3A] flex items-center gap-1.5">
+                <i data-lucide="download" class="w-4 h-4 text-[#10B981]"></i>
+                <span>Ekspor CSV</span>
+              </button>
+              <button type="button" onclick="printElementById('laporan-sheet')" class="btn-soft px-4 py-2 rounded-xl text-xs font-bold text-[#1E1B3A] flex items-center gap-1.5">
+                <i data-lucide="printer" class="w-4 h-4 text-[#635BFF]"></i>
+                <span>Cetak</span>
+              </button>
+              <button type="button" id="btn-export-pdf" onclick="exportLaporanPDF()" class="btn-primary px-5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Ekspor PDF</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 no-print">
+            <div class="kpi-lavender rounded-2xl p-4">
+              <p class="text-[11px] font-semibold text-[#4B466B]">Total Data</p>
+              <p class="font-display text-2xl font-extrabold text-[#1E1B3A] mt-0.5 tabular-nums">${rows.length}</p>
+            </div>
+            <div class="kpi-peach rounded-2xl p-4">
+              <p class="text-[11px] font-semibold text-[#7E3727]">Pending</p>
+              <p class="font-display text-2xl font-extrabold text-[#1E1B3A] mt-0.5 tabular-nums">${countPending}</p>
+            </div>
+            <div class="kpi-sky rounded-2xl p-4">
+              <p class="text-[11px] font-semibold text-[#235482]">Disetujui</p>
+              <p class="font-display text-2xl font-extrabold text-[#1E1B3A] mt-0.5 tabular-nums">${countApproved}</p>
+            </div>
+            <div class="kpi-amber rounded-2xl p-4">
+              <p class="text-[11px] font-semibold text-[#7A5311]">Selesai</p>
+              <p class="font-display text-2xl font-extrabold text-[#1E1B3A] mt-0.5 tabular-nums">${countDone}</p>
+            </div>
+          </div>
+
+          <div class="bento-card p-4 sm:p-6 overflow-x-auto">
+            <div id="laporan-sheet" class="bg-white text-black p-5 sm:p-7 rounded-2xl border border-slate-200 min-w-[720px]">
+              ${renderKopSuratHTML(true)}
+
+              <div class="text-center mb-4">
+                <p class="font-extrabold text-sm underline uppercase">LAPORAN PEMINJAMAN MOBIL DINAS (JOKKA-SETDA)</p>
+                <p class="text-[11px] mt-0.5">Periode: <strong>${escapeHtml(periodeLabel)}</strong> &bull; Dicetak: ${escapeHtml(todayLabel)}</p>
+              </div>
+
+              <table class="w-full border-collapse border border-black text-[10.5px]">
+                <thead>
+                  <tr class="bg-slate-100">
+                    <th class="border border-black px-2 py-2 text-center w-8">No</th>
+                    <th class="border border-black px-2 py-2 text-left">ID Pinjam</th>
+                    <th class="border border-black px-2 py-2 text-left">Pemohon &amp; Bagian / Unit</th>
+                    <th class="border border-black px-2 py-2 text-left">Kendaraan</th>
+                    <th class="border border-black px-2 py-2 text-left">Jadwal</th>
+                    <th class="border border-black px-2 py-2 text-left">Tujuan &amp; Driver</th>
+                    <th class="border border-black px-2 py-2 text-center">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rows.length === 0 ? `
+                    <tr>
+                      <td colspan="7" class="border border-black px-3 py-6 text-center italic">Belum ada data peminjaman pada filter yang dipilih.</td>
+                    </tr>
+                  ` : rows.map((r, i) => `
+                    <tr>
+                      <td class="border border-black px-2 py-1.5 text-center">${i + 1}</td>
+                      <td class="border border-black px-2 py-1.5 font-bold">${escapeHtml(r.ID_Pinjam)}</td>
+                      <td class="border border-black px-2 py-1.5">
+                        <div class="font-bold">${escapeHtml(r.Nama_Pemohon)}</div>
+                        <div>${escapeHtml(r.Bagian_Unit)}</div>
+                      </td>
+                      <td class="border border-black px-2 py-1.5">${escapeHtml(r.Kendaraan_Plat)}</td>
+                      <td class="border border-black px-2 py-1.5">
+                        <div>Mulai: ${escapeHtml(formatDateTime(r.Tanggal_Mulai))}</div>
+                        <div>Selesai: ${escapeHtml(formatDateTime(r.Tanggal_Selesai))}</div>
+                      </td>
+                      <td class="border border-black px-2 py-1.5">
+                        <div>${escapeHtml(r.Tujuan_Dinas)}</div>
+                        <div class="text-[9.5px]">Driver: ${escapeHtml(r.Driver)}</div>
+                      </td>
+                      <td class="border border-black px-2 py-1.5 text-center font-bold">${escapeHtml(r.Status_Pinjam)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+
+              <div class="grid grid-cols-2 gap-8 mt-7 text-[11px]">
+                <div></div>
+                <div class="text-center">
+                  <p>${escapeHtml(fmt.tempatTtd)}, ${escapeHtml(todayLabel)}</p>
+                  <p class="font-bold">${escapeHtml(fmt.jabatanTtd1)}</p>
+                  <p class="font-bold">${escapeHtml(fmt.jabatanTtd2)}</p>
+                  ${fmt.jabatanTtd3 ? `<p class="font-bold">${escapeHtml(fmt.jabatanTtd3)}</p>` : ''}
+                  <div class="h-14"></div>
+                  <p class="font-bold underline">${escapeHtml(fmt.namaPejabat)}</p>
+                  ${fmt.pangkatPejabat ? `<p>${escapeHtml(fmt.pangkatPejabat)}</p>` : ''}
+                  <p>NIP. ${escapeHtml(fmt.nipPejabat)}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function exportLaporanPDF() {
+      const element = document.getElementById('laporan-sheet');
+      if (!element) return;
+
+      if (typeof html2pdf === 'undefined') {
+        printElementById('laporan-sheet');
+        return;
+      }
+
+      const btn = document.getElementById('btn-export-pdf');
+      const oldHtml = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span>Mengunduh PDF...</span>';
+      }
+
+      const fileDate = new Date().toISOString().slice(0, 10);
+      html2pdf()
+        .set({
+          margin: [10, 10, 10, 10],
+          filename: `Laporan_JOKKA_SETDA_${fileDate}.pdf`,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true, logging: false },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
+        })
+        .from(element)
+        .save()
+        .then(() => {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = oldHtml;
+          }
+          showToast('Laporan PDF berhasil diunduh.', 'success');
+        })
+        .catch(() => {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = oldHtml;
+          }
+          printElementById('laporan-sheet');
+        });
+    }
+
+    function exportLaporanCSV() {
+      const rows = getFilteredReportRows();
+      const headers = ['ID_Pinjam', 'Pemohon', 'NIP', 'Bagian_Unit', 'Kendaraan', 'Mulai', 'Selesai', 'Tujuan', 'Driver', 'Keperluan', 'Status', 'BBM', 'Kondisi'];
+      const lines = [headers.join(',')];
+      rows.forEach(p => {
+        lines.push([
+          p.ID_Pinjam, p.Nama_Pemohon, p.NIP || '-', p.Bagian_Unit, p.Kendaraan_Plat,
+          p.Tanggal_Mulai, p.Tanggal_Selesai, p.Tujuan_Dinas, p.Driver, p.Keperluan,
+          p.Status_Pinjam, p.Level_BBM || '-', p.Kondisi_Kembali || '-'
+        ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
+      });
+      const uri = 'data:text/csv;charset=utf-8,\uFEFF' + encodeURIComponent(lines.join('\n'));
+      const a = document.createElement('a');
+      a.href = uri;
+      a.download = `Laporan_JOKKA_SETDA_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('File CSV berhasil diunduh.', 'success');
+    }
+
+    // =======================================================================
+    // 8. FORMAT SURAT VIEW
+    // =======================================================================
+    function getSampleLetterRecord() {
+      const m = store.armada[0] || DEFAULT_ARMADA[0];
+      return store.peminjaman[0] || {
+        ID_Pinjam: 'PJM-001',
+        Nama_Pemohon: 'Nama Pegawai Pemohon',
+        NIP: '-',
+        Bagian_Unit: 'Bagian / Unit Kerja Setda',
+        Kendaraan_Plat: `${m.Nama_Kendaraan} (${m.Plat_Nomor})`,
+        Driver: 'Pengemudi Dinas',
+        Tujuan_Dinas: 'Tujuan Perjalanan Dinas',
+        Tanggal_Mulai: offsetDateTimeStr(0, '08:00'),
+        Tanggal_Selesai: offsetDateTimeStr(0, '17:00'),
+        Keperluan: 'Pelaksanaan tugas kedinasan sesuai SPT',
+        Status_Pinjam: 'Disetujui',
+        Level_BBM: '',
+        Kondisi_Kembali: ''
+      };
+    }
+
+    function renderKopSuratHTML(compact = false) {
+      const f = store.formatSurat;
+      const boxPx = compact ? '46px' : '54px';
+      const svgSize = compact ? '44' : '52';
+
+      const defaultEmblem = `
+        <svg viewBox="0 0 64 72" width="${svgSize}" height="${svgSize}" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 6H56V38C56 54 32 66 32 66C32 66 8 54 8 38V6Z" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+          <polygon points="32,13 34.2,19 40.5,19 35.4,22.8 37.3,29 32,25.2 26.7,29 28.6,22.8 23.5,19 29.8,19" fill="#000000"/>
+          <path d="M18 36L32 28L46 36V43H18V36Z" fill="none" stroke="#000000" stroke-width="2"/>
+          <path d="M18 49C24 46 28 51 32 49C36 46 40 51 46 49" fill="none" stroke="#000000" stroke-width="1.8"/>
+        </svg>
+      `;
+
+      const emblemContent = f.logoCustomDataUrl
+        ? `<img src="${f.logoCustomDataUrl}" alt="Lambang Daerah Kabupaten Soppeng" style="max-width:${boxPx};max-height:${boxPx};object-fit:contain;display:block;">`
+        : defaultEmblem;
+
+      return `
+        <div style="display:flex;align-items:center;justify-content:center;gap:14px;border-bottom:3px double #000000;padding-bottom:10px;margin-bottom:14px;text-align:center;">
+          ${f.tampilkanLogo ? `<div style="width:${boxPx};height:${boxPx};flex-shrink:0;display:flex;align-items:center;justify-content:center;">${emblemContent}</div>` : ''}
+          <div style="flex:1;">
+            <p style="font-weight:700;font-size:${compact ? '11.5px' : '12.5px'};letter-spacing:0.04em;text-transform:uppercase;margin:0;line-height:1.25;">${escapeHtml(f.instansi1)}</p>
+            <p style="font-weight:900;font-size:${compact ? '15px' : '17px'};letter-spacing:0.05em;text-transform:uppercase;margin:2px 0;line-height:1.2;">${escapeHtml(f.instansi2)}</p>
+            <p style="font-size:${compact ? '10px' : '10.5px'};margin:1px 0;line-height:1.3;">${escapeHtml(f.alamat)}</p>
+            ${f.kontak ? `<p style="font-size:${compact ? '9.5px' : '10px'};margin:0;line-height:1.3;">${escapeHtml(f.kontak)}</p>` : ''}
+          </div>
+          ${f.tampilkanLogo ? `<div style="width:${boxPx};flex-shrink:0;"></div>` : ''}
+        </div>
+      `;
+    }
+
+    function buildBASTHtml(p, tanggalCetak, isPreview = false) {
+      const f = store.formatSurat;
+      const nomorSurat = `${f.kodeSurat}/${p.ID_Pinjam}/${f.kodeUnit}/${new Date().getFullYear()}`;
+      const statusText = (p.Level_BBM || p.Kondisi_Kembali)
+        ? `${p.Status_Pinjam} (BBM: ${p.Level_BBM || '-'}, Kondisi: ${p.Kondisi_Kembali || '-'})`
+        : p.Status_Pinjam;
+
+      return `
+        ${renderKopSuratHTML(isPreview)}
+
+        <div style="text-align:center;padding-bottom:8px;">
+          <p style="font-weight:800;text-decoration:underline;font-size:${isPreview ? '11.5px' : '13px'};text-transform:uppercase;margin:0;">${escapeHtml(f.judulBAST)}</p>
+          <p style="font-family:monospace;font-size:${isPreview ? '10px' : '11px'};margin-top:2px;">Nomor: ${escapeHtml(nomorSurat)}</p>
+        </div>
+
+        ${f.dasarHukum ? `
+          <p style="font-size:${isPreview ? '9.5px' : '11px'};text-align:justify;margin-bottom:8px;">
+            Berdasarkan <em>${escapeHtml(f.dasarHukum)}</em>, dilakukan serah terima penggunaan kendaraan dinas dengan rincian sebagai berikut:
+          </p>
+        ` : ''}
+
+        <table style="width:100%;font-size:${isPreview ? '10px' : '11.5px'};border-collapse:collapse;">
+          <tbody>
+            <tr><td style="padding:3px 0;width:${isPreview ? '120px' : '165px'};font-weight:600;vertical-align:top;">Nama Pemohon</td><td style="padding:3px 0;width:12px;vertical-align:top;">:</td><td style="padding:3px 0;">${escapeHtml(p.Nama_Pemohon)} (NIP. ${escapeHtml(p.NIP || '-')})</td></tr>
+            <tr><td style="padding:3px 0;font-weight:600;vertical-align:top;">Bagian / Unit Kerja</td><td style="padding:3px 0;vertical-align:top;">:</td><td style="padding:3px 0;">${escapeHtml(p.Bagian_Unit)}</td></tr>
+            <tr><td style="padding:3px 0;font-weight:600;vertical-align:top;">Kendaraan Dinas</td><td style="padding:3px 0;vertical-align:top;">:</td><td style="padding:3px 0;">${escapeHtml(p.Kendaraan_Plat)}</td></tr>
+            <tr><td style="padding:3px 0;font-weight:600;vertical-align:top;">Pengemudi / Driver</td><td style="padding:3px 0;vertical-align:top;">:</td><td style="padding:3px 0;">${escapeHtml(p.Driver)}</td></tr>
+            <tr><td style="padding:3px 0;font-weight:600;vertical-align:top;">Tujuan Dinas</td><td style="padding:3px 0;vertical-align:top;">:</td><td style="padding:3px 0;">${escapeHtml(p.Tujuan_Dinas)}</td></tr>
+            <tr><td style="padding:3px 0;font-weight:600;vertical-align:top;">Jadwal Pemakaian</td><td style="padding:3px 0;vertical-align:top;">:</td><td style="padding:3px 0;">${escapeHtml(formatDateTime(p.Tanggal_Mulai))} s/d ${escapeHtml(formatDateTime(p.Tanggal_Selesai))}</td></tr>
+            <tr><td style="padding:3px 0;font-weight:600;vertical-align:top;">Keperluan</td><td style="padding:3px 0;vertical-align:top;">:</td><td style="padding:3px 0;">${escapeHtml(p.Keperluan)}</td></tr>
+            <tr><td style="padding:3px 0;font-weight:600;vertical-align:top;">Status</td><td style="padding:3px 0;vertical-align:top;">:</td><td style="padding:3px 0;">${escapeHtml(statusText)}</td></tr>
+          </tbody>
+        </table>
+
+        ${Array.isArray(f.ketentuanList) && f.ketentuanList.length > 0 ? `
+          <div style="margin-top:8px;padding-top:6px;border-top:1px dashed #94A3B8;font-size:${isPreview ? '9.5px' : '10.5px'};">
+            <p style="font-weight:700;margin-bottom:3px;">Ketentuan Penggunaan Kendaraan Dinas:</p>
+            <ol style="padding-left:18px;margin:0;list-style-type:decimal;">
+              ${f.ketentuanList.map(k => `<li style="margin-bottom:2px;">${escapeHtml(k)}</li>`).join('')}
+            </ol>
+          </div>
+        ` : ''}
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-top:${isPreview ? '16px' : '24px'};text-align:center;font-size:${isPreview ? '10px' : '11.5px'};">
+          <div>
+            ${f.jabatanTtd1 ? `<p style="margin:0;">${escapeHtml(f.jabatanTtd1)}</p>` : ''}
+            <p style="font-weight:700;margin:0;">${escapeHtml(f.jabatanTtd2)}</p>
+            ${f.jabatanTtd3 ? `<p style="font-weight:700;margin:0;">${escapeHtml(f.jabatanTtd3)}</p>` : ''}
+            <div style="height:${isPreview ? '40px' : '56px'};"></div>
+            <p style="font-weight:700;text-decoration:underline;margin:0;">${escapeHtml(f.namaPejabat)}</p>
+            ${f.pangkatPejabat ? `<p style="margin:0;">${escapeHtml(f.pangkatPejabat)}</p>` : ''}
+            <p style="margin:0;">NIP. ${escapeHtml(f.nipPejabat)}</p>
+          </div>
+          <div>
+            <p style="margin:0;">${escapeHtml(f.tempatTtd)}, ${escapeHtml(tanggalCetak)}</p>
+            <p style="font-weight:700;margin:0;">Peminjam Kendaraan,</p>
+            <div style="height:${isPreview ? '40px' : '56px'};"></div>
+            <p style="font-weight:700;text-decoration:underline;margin:0;">${escapeHtml(p.Nama_Pemohon)}</p>
+            <p style="margin:0;">NIP. ${escapeHtml(p.NIP || '-')}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFormatSuratView() {
+      const f = store.formatSurat;
+      const sample = getSampleLetterRecord();
+      const tglStr = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+
+      return `
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start animate-bento">
+          <form onsubmit="saveFormatSurat(event)" class="xl:col-span-7 bento-card p-5 sm:p-6 space-y-4 text-xs">
+            <div class="flex items-center justify-between pb-3 border-b border-[#ECE9F6]">
+              <div>
+                <h3 class="font-display text-base font-extrabold text-[#1E1B3A]">Pengaturan Format Surat &amp; Kalender</h3>
+                <p class="text-xs text-[#8E8AA6]">Kop surat resmi, Lambang Daerah Kabupaten Soppeng, ketentuan &amp; penandatangan</p>
+              </div>
+              <label class="inline-flex items-center gap-2 font-bold text-[#1E1B3A] cursor-pointer">
+                <input type="checkbox" id="f-logo" ${f.tampilkanLogo ? 'checked' : ''} onchange="refreshLetterPreview()" class="w-4 h-4 accent-[#635BFF]">
+                <span>Tampilkan Lambang</span>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-bold text-[#1E1B3A] mb-1">Pemda *</label>
+                <input type="text" id="f-pemda" required value="${escapeHtml(f.instansi1)}" oninput="refreshLetterPreview()" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+              </div>
+              <div>
+                <label class="block font-bold text-[#1E1B3A] mb-1">Instansi *</label>
+                <input type="text" id="f-instansi" required value="${escapeHtml(f.instansi2)}" oninput="refreshLetterPreview()" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-bold text-[#1E1B3A] mb-1">Alamat *</label>
+              <input type="text" id="f-alamat" required value="${escapeHtml(f.alamat)}" oninput="refreshLetterPreview()" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-bold text-[#1E1B3A] mb-1">Kontak</label>
+                <input type="text" id="f-kontak" value="${escapeHtml(f.kontak)}" oninput="refreshLetterPreview()" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+              </div>
+              <div>
+                <label class="block font-bold text-[#1E1B3A] mb-1">Calendar ID</label>
+                <input type="text" id="f-calid" value="${escapeHtml(store.calendarId || 'primary')}" placeholder="primary" class="bento-input w-full px-3.5 py-2.5 rounded-xl font-mono">
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-[#F8F7FC] border border-[#ECE9F6] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-white border border-[#E4E0F3] flex items-center justify-center overflow-hidden shrink-0">
+                  ${f.logoCustomDataUrl
+                    ? `<img src="${f.logoCustomDataUrl}" alt="Lambang Daerah" class="w-10 h-10 object-contain">`
+                    : `<i data-lucide="landmark" class="w-6 h-6 text-[#635BFF]"></i>`
+                  }
+                </div>
+                <div>
+                  <p class="font-bold text-[#1E1B3A]">Lambang Daerah Kabupaten Soppeng</p>
+                  <p class="text-[11px] text-[#8E8AA6]">Unggah logo PNG/JPG/SVG untuk pratinjau &amp; cetak resmi</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <label class="btn-primary px-3.5 py-2 rounded-xl text-[11px] font-bold cursor-pointer inline-flex items-center gap-1.5">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                  <span>Upload Logo</span>
+                  <input type="file" accept="image/*" onchange="handleLogoFileUpload(event)" class="hidden">
+                </label>
+                ${f.logoCustomDataUrl ? `
+                  <button type="button" onclick="removeCustomLogo()" class="btn-soft px-3 py-2 rounded-xl text-[11px] font-bold text-[#F43F5E]">
+                    Hapus
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block font-bold text-[#1E1B3A] mb-1">Kode Klasifikasi *</label>
+                <input type="text" id="f-kode" required value="${escapeHtml(f.kodeSurat)}" oninput="refreshLetterPreview()" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+              </div>
+              <div>
+                <label class="block font-bold text-[#1E1B3A] mb-1">Kode Unit *</label>
+                <input type="text" id="f-unit" required value="${escapeHtml(f.kodeUnit)}" oninput="refreshLetterPreview()" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+              </div>
+              <div>
+                <label class="block font-bold text-[#1E1B3A] mb-1">Judul BAST *</label>
+                <input type="text" id="f-judul" required value="${escapeHtml(f.judulBAST)}" oninput="refreshLetterPreview()" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-bold text-[#1E1B3A] mb-1">Dasar Hukum</label>
+              <textarea id="f-dasar" rows="2" oninput="refreshLetterPreview()" class="bento-input w-full px-3.5 py-2.5 rounded-xl">${escapeHtml(f.dasarHukum)}</textarea>
+            </div>
+
+            <div>
+              <label class="block font-bold text-[#1E1B3A] mb-1">Ketentuan (1 baris = 1 poin)</label>
+              <textarea id="f-ketentuan" rows="3" oninput="refreshLetterPreview()" class="bento-input w-full px-3.5 py-2.5 rounded-xl">${escapeHtml((f.ketentuanList || []).join('\n'))}</textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block font-bold text-[#1E1B3A] mb-1">Tempat *</label>
+                <input type="text" id="f-tempat" required value="${escapeHtml(f.tempatTtd)}" oninput="refreshLetterPreview()" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+              </div>
+              <div>
+                <label class="block font-bold text-[#1E1B3A] mb-1">Jabatan (Baris 1) *</label>
+                <input type="text" id="f-jab2" required value="${escapeHtml(f.jabatanTtd2)}" oninput="refreshLetterPreview()" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+              </div>
+              <div>
+                <label class="block font-bold text-[#1E1B3A] mb-1">Jabatan (Baris 2)</label>
+                <input type="text" id="f-jab3" value="${escapeHtml(f.jabatanTtd3)}" oninput="refreshLetterPreview()" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block font-bold text-[#1E1B3A] mb-1">Nama Penandatangan *</label>
+                <input type="text" id="f-nama" required value="${escapeHtml(f.namaPejabat)}" oninput="refreshLetterPreview()" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+              </div>
+              <div>
+                <label class="block font-bold text-[#1E1B3A] mb-1">Pangkat / Golongan</label>
+                <input type="text" id="f-pangkat" value="${escapeHtml(f.pangkatPejabat)}" oninput="refreshLetterPreview()" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+              </div>
+              <div>
+                <label class="block font-bold text-[#1E1B3A] mb-1">NIP Penandatangan *</label>
+                <input type="text" id="f-nip" required value="${escapeHtml(f.nipPejabat)}" oninput="refreshLetterPreview()" class="bento-input w-full px-3.5 py-2.5 rounded-xl">
+              </div>
+            </div>
+
+            <div class="flex justify-end pt-2">
+              <button type="submit" class="btn-primary px-6 py-3 rounded-xl font-bold flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span>Simpan Format Surat</span>
+              </button>
+            </div>
+          </form>
+
+          <div class="xl:col-span-5 bento-card p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-sm font-extrabold text-[#1E1B3A]">Pratinjau Surat Resmi</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#EFEAFF] text-[#635BFF] text-[10px] font-bold">Live Preview</span>
+            </div>
+            <div id="letter-live-preview" class="bg-white text-black p-5 rounded-2xl border border-slate-200 text-[10.5px] leading-relaxed">
+              ${buildBASTHtml(sample, tglStr, true)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function readFormatInputs() {
+      const f = store.formatSurat;
+      const g = (id, fb) => {
+        const el = document.getElementById(id);
+        return el ? el.value.trim() : fb;
+      };
+      const chk = (id, fb) => {
+        const el = document.getElementById(id);
+        return el ? el.checked : fb;
+      };
+      const ketEl = document.getElementById('f-ketentuan');
+      const ketentuanList = ketEl
+        ? ketEl.value.split('\n').map(s => s.trim()).filter(Boolean)
+        : [...(f.ketentuanList || [])];
+
+      return {
+        instansi1: g('f-pemda', f.instansi1),
+        instansi2: g('f-instansi', f.instansi2),
+        alamat: g('f-alamat', f.alamat),
+        kontak: g('f-kontak', f.kontak),
+        tampilkanLogo: chk('f-logo', f.tampilkanLogo),
+        logoCustomDataUrl: f.logoCustomDataUrl || '',
+        kodeSurat: g('f-kode', f.kodeSurat) || '024',
+        kodeUnit: g('f-unit', f.kodeUnit) || 'BAST-UMUM',
+        judulBAST: g('f-judul', f.judulBAST),
+        dasarHukum: g('f-dasar', f.dasarHukum),
+        ketentuanList,
+        tempatTtd: g('f-tempat', f.tempatTtd) || 'Watansoppeng',
+        jabatanTtd1: f.jabatanTtd1 || 'Menyetujui,',
+        jabatanTtd2: g('f-jab2', f.jabatanTtd2),
+        jabatanTtd3: g('f-jab3', f.jabatanTtd3),
+        namaPejabat: g('f-nama', f.namaPejabat),
+        pangkatPejabat: g('f-pangkat', f.pangkatPejabat),
+        nipPejabat: g('f-nip', f.nipPejabat)
+      };
+    }
+
+    function refreshLetterPreview() {
+      const box = document.getElementById('letter-live-preview');
+      if (!box) return;
+      const backup = store.formatSurat;
+      store.formatSurat = readFormatInputs();
+      const sample = getSampleLetterRecord();
+      const tglStr = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+      box.innerHTML = buildBASTHtml(sample, tglStr, true);
+      store.formatSurat = backup;
+    }
+
+    function handleLogoFileUpload(event) {
+      const file = event.target?.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('Pilih file gambar (PNG, JPG, WebP, atau SVG).', 'error');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const raw = e.target.result;
+        const img = new Image();
+        img.onload = function() {
+          try {
+            const maxSize = 220;
+            let w = img.width || 160;
+            let h = img.height || 160;
+            if (w > maxSize || h > maxSize) {
+              if (w > h) {
+                h = Math.round((h * maxSize) / w);
+                w = maxSize;
+              } else {
+                w = Math.round((w * maxSize) / h);
+                h = maxSize;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            store.formatSurat.logoCustomDataUrl = canvas.toDataURL('image/png');
+          } catch (err) {
+            store.formatSurat.logoCustomDataUrl = raw;
+          }
+          store.formatSurat.tampilkanLogo = true;
+          saveState();
+          renderActiveView();
+          showToast('Lambang Daerah berhasil diperbarui.', 'success');
+        };
+        img.src = raw;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeCustomLogo() {
+      store.formatSurat.logoCustomDataUrl = '';
+      saveState();
+      renderActiveView();
+      showToast('Lambang kustom dihapus.', 'info');
+    }
+
+    async function saveFormatSurat(e) {
+      e.preventDefault();
+      const calEl = document.getElementById('f-calid');
+      if (calEl && calEl.value.trim()) {
+        store.calendarId = calEl.value.trim();
+      }
+      store.formatSurat = readFormatInputs();
+      saveState();
+      renderActiveView();
+
+      if (isCloudConnected()) {
+        await syncMutationToGas('saveFormatSurat', {
+          formatSurat: store.formatSurat,
+          calendarId: store.calendarId
+        });
+      }
+
+      showToast('Format surat & Calendar ID berhasil disimpan.', 'success');
+    }
+
+    // =======================================================================
+    // e-BAST MODAL, PRINT & PDF EXPORT
+    // =======================================================================
+    function openBASTModal(idPinjam) {
+      const p = store.peminjaman.find(x => x.ID_Pinjam === idPinjam);
+      if (!p) return;
+      const tglStr = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+
+      openModal(`e-BAST (${p.ID_Pinjam})`, `
+        <div id="ebast-sheet" class="bg-white text-black p-6 sm:p-7 rounded-2xl border border-slate-200 text-[12px] leading-relaxed">
+          ${buildBASTHtml(p, tglStr, false)}
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2.5 pt-3 no-print">
+          <button type="button" onclick="closeModal()" class="btn-soft px-4 py-2.5 rounded-xl text-xs font-bold">
+            Tutup
+          </button>
+          <button type="button" id="btn-ebast-pdf" onclick="exportBASTPDF('${escapeHtml(p.ID_Pinjam)}')" class="btn-soft px-4 py-2.5 rounded-xl text-xs font-bold text-[#635BFF] flex items-center gap-1.5">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Ekspor PDF</span>
+          </button>
+          <button type="button" onclick="printElementById('ebast-sheet')" class="btn-primary px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>Cetak</span>
+          </button>
+        </div>
+      `);
+    }
+
+    function printElementById(elementId) {
+      const src = document.getElementById(elementId);
+      const stage = document.getElementById('print-stage');
+      if (!src || !stage) return;
+
+      stage.innerHTML = src.outerHTML;
+      const first = stage.firstElementChild;
+      if (first) {
+        first.style.border = 'none';
+        first.style.borderRadius = '0';
+        first.style.width = '100%';
+      }
+
+      const cleanup = () => {
+        stage.innerHTML = '';
+        window.removeEventListener('afterprint', cleanup);
+      };
+      window.addEventListener('afterprint', cleanup);
+      window.focus();
+      window.print();
+      setTimeout(cleanup, 2500);
+    }
+
+    function exportBASTPDF(idPinjam) {
+      const el = document.getElementById('ebast-sheet');
+      if (!el) return;
+      if (typeof html2pdf === 'undefined') {
+        printElementById('ebast-sheet');
+        return;
+      }
+
+      const btn = document.getElementById('btn-ebast-pdf');
+      const oldHtml = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span>Mengunduh PDF...</span>';
+      }
+
+      html2pdf()
+        .set({
+          margin: [10, 10, 10, 10],
+          filename: `eBAST_${idPinjam}_JOKKA_SETDA.pdf`,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true, logging: false },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        })
+        .from(el)
+        .save()
+        .then(() => {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = oldHtml;
+          }
+          showToast('e-BAST PDF berhasil diunduh.', 'success');
+        })
+        .catch(() => {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = oldHtml;
+          }
+          printElementById('ebast-sheet');
+        });
+    }
+
+    function openNotificationsModal() {
+      const pending = store.peminjaman.filter(p => p.Status_Pinjam === 'Pending');
+      openModal('Notifikasi Verifikasi', `
+        <div class="space-y-3 text-xs">
+          ${pending.length === 0 ? `
+            <p class="text-center py-4 text-[#8E8AA6] font-semibold">Tidak ada permohonan yang menunggu verifikasi.</p>
+          ` : pending.map(p => `
+            <div onclick="closeModal(); navigateTo('riwayat');" class="p-3.5 rounded-2xl kpi-amber text-[#1E1B3A] cursor-pointer">
+              <p class="font-extrabold">${escapeHtml(p.ID_Pinjam)} &bull; ${escapeHtml(p.Kendaraan_Plat)}</p>
+              <p class="text-[#5D5975] mt-0.5">${escapeHtml(p.Nama_Pemohon)} (${escapeHtml(p.Bagian_Unit)}) &bull; ${formatDateTime(p.Tanggal_Mulai)}</p>
+            </div>
+          `).join('')}
+        </div>
+      `);
+    }
+
+    // =======================================================================
+    // BADGES, DATE FORMATTERS, MODAL & TOAST
+    // =======================================================================
+    function renderStatusBadge(status) {
+      const styles = {
+        Pending: 'bg-[#FFE4DC] text-[#B83D22]',
+        Disetujui: 'bg-[#EFEAFF] text-[#635BFF]',
+        Selesai: 'bg-[#D1FAE5] text-[#065F46]',
+        Ditolak: 'bg-[#FFE4E6] text-[#9F1239]'
+      };
+      return `<span class="px-3 py-1 rounded-full text-[11px] font-bold ${styles[status] || 'bg-[#EFEAFF] text-[#1E1B3A]'}">${escapeHtml(status)}</span>`;
+    }
+
+    function renderVehicleStatusBadge(status) {
+      const styles = {
+        Tersedia: 'bg-[#FFF3CF] text-[#9A6204]',
+        Digunakan: 'bg-[#DFF1FF] text-[#1D6EB8]'
+      };
+      return `<span class="px-3 py-1 rounded-full text-[11px] font-bold ${styles[status] || 'bg-[#EFEAFF] text-[#1E1B3A]'}">${escapeHtml(status)}</span>`;
+    }
+
+    function formatShortDate(str) {
+      if (!str) return '-';
+      const d = new Date(str);
+      if (isNaN(d.getTime())) return str;
+      return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function formatDateTime(str) {
+      if (!str) return '-';
+      const d = new Date(str);
+      if (isNaN(d.getTime())) return str;
+      return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+
+    function openModal(title, bodyHtml) {
+      document.getElementById('modal-heading').textContent = title;
+      document.getElementById('modal-content').innerHTML = bodyHtml;
+      document.getElementById('modal-overlay').classList.remove('hidden');
+      refreshIcons();
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.add('hidden');
+    }
+
+    function showToast(message, type = 'info') {
+      const box = document.getElementById('toast-container');
+      if (!box) return;
+      const palette = {
+        success: 'bg-[#D1FAE5] text-[#065F46] border-[#A7F3D0]',
+        error: 'bg-[#FFE4E6] text-[#9F1239] border-[#FECDD3]',
+        info: 'bg-[#EFEAFF] text-[#4C1D95] border-[#DDD6FE]'
+      };
+      const item = document.createElement('div');
+      item.className = `pointer-events-auto bento-card px-4 py-3 rounded-2xl text-xs font-bold animate-bento ${palette[type] || palette.info}`;
+      item.textContent = message;
+      box.appendChild(item);
+
+      setTimeout(() => {
+        item.style.opacity = '0';
+        item.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => item.remove(), 260);
+      }, 3400);
+    }
+
+    // =======================================================================
+    // INITIALIZATION & UNIFIED CROSS-DEVICE AUTO-SYNC
+    // =======================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      registerServiceWorkerSafely();
+      updateSyncBadge();
+      refreshIcons();
+
+      try {
+        const saved = sessionStorage.getItem(STORAGE_KEYS.SESSION);
+        if (saved) {
+          enterApp(JSON.parse(saved));
+        }
+      } catch (err) {}
+
+      if (isCloudConnected()) {
+        syncAllData(true);
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible' && currentUser) {
+            syncAllData(true);
+          }
+        });
+        setInterval(() => {
+          if (currentUser && document.visibilityState === 'visible') {
+            syncAllData(true);
+          }
+        }, 20000);
+      }
+    });
+  </script>
+</body>
+</html>
